@@ -1,593 +1,2443 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GrantHer | AI Workspace</title>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono&display=swap" rel="stylesheet">
-    <style>
-        /* --- THEME VARIABLES --- */
-        :root {
-            --bg-dark: #0f0c29;
-            --primary: #ff00cc;
-            --accent: #00f2ff;
-            --glass: rgba(255, 255, 255, 0.05);
-            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
-            --text-main: #ffffff;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrantHer | AI Workspace</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #0f0c29;
+      --primary: #ff00cc;
+      --accent: #00f2ff;
+      --success: #00ff88;
+      --warning: #ffaa00;
+      --glass: rgba(255, 255, 255, 0.05);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+      --text-main: #ffffff;
+      --government: #ff6b6b;
+    }
 
-        body {
-            font-family: 'Outfit', sans-serif;
-            background: linear-gradient(-45deg, #0f0c29, #24243e, #1a1a2e);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            color: var(--text-main);
-            margin: 0;
-            min-height: 100vh;
-            overflow-x: hidden;
-            display: flex;
-            flex-direction: column;
-        }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: linear-gradient(-45deg, #0f0c29, #24243e, #1a1a2e);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      color: var(--text-main);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
 
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-        /* --- NAVBAR --- */
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 50px;
-            background: rgba(15, 12, 41, 0.8);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            z-index: 100;
-        }
-        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 1px; }
-        .logo span { color: var(--primary); }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(15, 12, 41, 0.8);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      z-index: 100;
+    }
+    .logo { 
+      font-size: 1.5rem; 
+      font-weight: 900; 
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo span { color: var(--primary); }
+    .logo-icon {
+      color: var(--accent);
+      animation: pulse 2s infinite;
+    }
 
-        /* NAV RIGHT SECTION */
-        .nav-right { display: flex; align-items: center; gap: 15px; }
+    .nav-right { 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+    }
 
-        /* BUTTON STYLES */
-        .nav-btn {
-            text-decoration: none;
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-            padding: 8px 18px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 0.9rem;
-            transition: 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .nav-btn:hover { border-color: white; background: rgba(255,255,255,0.1); }
+    .nav-btn {
+      text-decoration: none;
+      color: white;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .nav-btn:hover { 
+      border-color: white; 
+      background: rgba(255,255,255,0.1); 
+      transform: translateY(-2px);
+    }
 
-        .academy-btn { border-color: var(--primary); color: var(--primary); }
-        .academy-btn:hover { background: var(--primary); color: white; box-shadow: 0 0 15px var(--primary); }
+    .government-btn { 
+      border-color: var(--government); 
+      color: var(--government); 
+      background: rgba(255, 107, 107, 0.1);
+    }
+    .government-btn:hover { 
+      background: var(--government); 
+      color: white; 
+      box-shadow: 0 0 15px var(--government); 
+    }
 
-        .progress-btn { border-color: var(--accent); color: var(--accent); }
-        .progress-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px var(--accent); }
+    .academy-btn { border-color: var(--primary); color: var(--primary); }
+    .academy-btn:hover { background: var(--primary); color: white; box-shadow: 0 0 15px var(--primary); }
 
-        .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.9rem;
-            color: #aaa;
-            border-left: 1px solid #444;
-            padding-left: 20px;
-            margin-left: 10px;
-        }
-        .avatar {
-            width: 35px;
-            height: 35px;
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            border-radius: 50%;
-        }
+    .progress-btn { border-color: var(--accent); color: var(--accent); }
+    .progress-btn:hover { background: var(--accent); color: #000; box-shadow: 0 0 15px var(--accent); }
 
-        /* --- WORKSPACE --- */
-        .perspective-container {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            perspective: 1200px;
-            padding: 40px;
-        }
-        .workspace {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 40px;
-            width: 100%;
-            max-width: 1200px;
-            min-height: 700px;
-            transform-style: preserve-3d;
-            transition: transform 0.1s ease-out;
-        }
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 0.9rem;
+      color: #aaa;
+      border-left: 1px solid #444;
+      padding-left: 20px;
+      margin-left: 10px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(45deg, var(--primary), var(--accent));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      box-shadow: 0 0 20px rgba(255, 0, 204, 0.3);
+    }
 
-        .panel-left {
-            background: rgba(20, 20, 35, 0.6);
-            backdrop-filter: blur(20px);
-            border: var(--glass-border);
-            border-radius: 20px;
-            padding: 40px;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-            transform: translateZ(20px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
-        }
-        .panel-right {
-            position: relative;
-            background: rgba(255, 255, 255, 0.03);
-            border: 1px solid rgba(255,255,255,0.05);
-            border-radius: 20px;
-            padding: 40px;
-            transform: translateZ(40px);
-            box-shadow: 0 0 50px rgba(0, 242, 255, 0.05);
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
+    .workspace-container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+    
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      width: 100%;
+      max-width: 1200px;
+      min-height: 700px;
+    }
 
-        h2 {
-            margin: 0 0 10px 0;
-            font-size: 1.8rem;
-            background: linear-gradient(to right, #fff, #aaa);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            color: var(--accent);
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-            font-weight: bold;
-        }
-        .input-group { position: relative; }
-        input, select, textarea {
-            width: 100%;
-            background: rgba(0,0,0,0.3);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: white;
-            padding: 15px;
-            border-radius: 10px;
-            font-family: 'Outfit', sans-serif;
-            font-size: 1rem;
-            box-sizing: border-box;
-            transition: 0.3s;
-        }
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 15px rgba(255, 0, 204, 0.2);
-            background: rgba(0,0,0,0.5);
-        }
-        textarea { height: 120px; resize: none; line-height: 1.5; }
+    .panel-left {
+      background: rgba(20, 20, 35, 0.6);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: var(--glass-border);
+      border-radius: 20px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+    
+    .panel-right {
+      position: relative;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 0 50px rgba(0, 242, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-        .generate-btn {
-            background: linear-gradient(90deg, var(--primary), #9900ff);
-            color: white;
-            border: none;
-            padding: 18px;
-            border-radius: 12px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            box-shadow: 0 0 20px rgba(255, 0, 204, 0.3);
-            transition: 0.3s;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-        }
-        .generate-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 40px rgba(255, 0, 204, 0.6);
-        }
-        .network-btn {
-            background: transparent;
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            padding: 15px;
-            border-radius: 12px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            transition: 0.3s;
-        }
-        .network-btn:hover {
-            background: rgba(0, 242, 255, 0.1);
-            box-shadow: 0 0 15px var(--accent);
-            color: white;
-        }
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.8rem;
+      background: linear-gradient(to right, #fff, #aaa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .user-badge {
+      background: rgba(0, 242, 255, 0.1);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .user-info h3 {
+      margin: 0;
+      color: white;
+      font-size: 1.1rem;
+    }
+    
+    .user-info p {
+      margin: 5px 0 0 0;
+      color: #aaa;
+      font-size: 0.9rem;
+    }
 
-        .document-paper {
-            flex: 1;
-            background: rgba(255,255,255,0.95);
-            color: #222;
-            padding: 40px;
-            border-radius: 5px;
-            font-family: 'Georgia', serif;
-            line-height: 1.8;
-            overflow-y: auto;
-            white-space: pre-wrap;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            opacity: 0.1;
-            transition: 0.5s;
-            position: relative;
-        }
-        .document-paper.active { opacity: 1; }
+    /* Currency Toggle */
+    .currency-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: -10px;
+    }
+    
+    .currency-label {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    
+    .currency-switch {
+      display: flex;
+      background: rgba(0,0,0,0.3);
+      border-radius: 20px;
+      padding: 3px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .currency-option {
+      padding: 5px 15px;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    
+    .currency-option.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .currency-option:not(.active):hover {
+      background: rgba(255,255,255,0.1);
+    }
 
-        .ai-loader {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            display: none;
-            flex-direction: column;
-            align-items: center;
-        }
-        .orb {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 30% 30%, var(--accent), transparent);
-            box-shadow: 0 0 60px var(--accent);
-            animation: pulse 1.5s ease-in-out infinite alternate;
-        }
-        .loading-text {
-            margin-top: 20px;
-            color: var(--accent);
-            font-family: 'Space Mono', monospace;
-            font-size: 0.9rem;
-            letter-spacing: 2px;
-        }
-        @keyframes pulse {
-            from { transform: scale(1); opacity: 0.8; }
-            to { transform: scale(1.2); opacity: 1; }
-        }
+    .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .label i {
+      font-size: 1rem;
+    }
+    
+    .input-group { 
+      position: relative; 
+    }
 
-        .download-actions {
-            margin-top: 20px;
-            display: flex;
-            justify-content: flex-end;
-            opacity: 0;
-            transition: 0.5s;
-        }
-        .download-btn {
-            background: var(--accent);
-            color: #000;
-            padding: 10px 20px;
-            border-radius: 30px;
-            cursor: pointer;
-            font-weight: bold;
-            border: none;
-        }
+    input, select, textarea {
+      width: 100%;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      box-sizing: border-box;
+      transition: 0.3s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 15px rgba(255, 0, 204, 0.2);
+      background: rgba(0,0,0,0.5);
+    }
+    textarea { 
+      height: 120px; 
+      resize: none; 
+      line-height: 1.5; 
+    }
+    
+    .ai-presets {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    
+    .preset-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #aaa;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      text-align: center;
+      transition: 0.3s;
+    }
+    
+    .preset-btn:hover {
+      background: rgba(0, 242, 255, 0.1);
+      border-color: var(--accent);
+      color: white;
+    }
+    
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
 
-        /* INVESTOR MODAL */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.9);
-            backdrop-filter: blur(10px);
-            z-index: 3000;
-            justify-content: center;
-            align-items: center;
-        }
-        .modal-content {
-            width: 800px;
-            max-width: 90%;
-            background: #1a1a2e;
-            border: 1px solid var(--accent);
-            border-radius: 20px;
-            padding: 40px;
-            box-shadow: 0 0 50px rgba(0, 242, 255, 0.2);
-            animation: zoomIn 0.3s ease;
-        }
-        @keyframes zoomIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-        .investor-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-        .investor-card {
-            background: rgba(255,255,255,0.05);
-            padding: 20px;
-            border-radius: 15px;
-            border: 1px solid rgba(255,255,255,0.1);
-            text-align: center;
-            transition: 0.3s;
-        }
-        .investor-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-        }
-        .inv-logo {
-            width: 50px;
-            height: 50px;
-            background: white;
-            border-radius: 50%;
-            margin: 0 auto 10px auto;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            font-weight:bold;
-            color:#333;
-        }
-        .match-score {
-            color: var(--accent);
-            font-size: 0.8rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-            display: block;
-        }
-        .connect-btn {
-            background: transparent;
-            border: 1px solid #555;
-            color: #aaa;
-            padding: 5px 15px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            margin-top: 10px;
-            transition:0.3s;
-        }
-        .connect-btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            color: white;
-        }
-        .close-btn {
-            float: right;
-            cursor: pointer;
-            color: #aaa;
-            font-size: 1.5rem;
-        }
-    </style>
+    .generate-btn {
+      background: linear-gradient(90deg, var(--primary), #9900ff);
+      color: white;
+      border: none;
+      padding: 18px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 0, 204, 0.3);
+      transition: 0.3s;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .generate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(255, 0, 204, 0.6);
+    }
+    
+    .generate-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .network-btn {
+      background: transparent;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 15px;
+      border-radius: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      transition: 0.3s;
+    }
+    .network-btn:hover {
+      background: rgba(0, 242, 255, 0.1);
+      box-shadow: 0 0 15px var(--accent);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .document-paper {
+      flex: 1;
+      background: rgba(255,255,255,0.95);
+      color: #222;
+      padding: 40px;
+      border-radius: 5px;
+      font-family: 'Georgia', serif;
+      line-height: 1.8;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      opacity: 0.1;
+      transition: 0.5s;
+      position: relative;
+    }
+    .document-paper.active { opacity: 1; }
+    
+    .document-header {
+      text-align: center;
+      border-bottom: 2px solid #333;
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .document-header h1 {
+      color: #222;
+      font-size: 2rem;
+      margin: 0 0 10px 0;
+    }
+    
+    .document-header .meta {
+      color: #666;
+      font-size: 0.9rem;
+      font-style: italic;
+    }
+
+    .ai-loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      z-index: 10;
+    }
+    
+    .loader-text {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-size: 1rem;
+      text-align: center;
+    }
+    
+    .ai-thoughts {
+      background: rgba(0,0,0,0.8);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+      max-width: 400px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      color: var(--accent);
+      line-height: 1.6;
+    }
+    
+    .orb {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--accent), transparent);
+      box-shadow: 0 0 60px var(--accent);
+      animation: pulse 1.5s ease-in-out infinite alternate;
+      position: relative;
+    }
+    
+    .orb::before {
+      content: '';
+      position: absolute;
+      top: 20%;
+      left: 20%;
+      width: 20px;
+      height: 20px;
+      background: white;
+      border-radius: 50%;
+      filter: blur(5px);
+      opacity: 0.8;
+    }
+    
+    .loading-text {
+      margin-top: 20px;
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    
+    @keyframes pulse {
+      0% { 
+        transform: scale(1); 
+        opacity: 0.8; 
+        box-shadow: 0 0 60px var(--accent);
+      }
+      100% { 
+        transform: scale(1.2); 
+        opacity: 1; 
+        box-shadow: 0 0 100px var(--accent);
+      }
+    }
+
+    .download-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      opacity: 0;
+      transition: 0.5s;
+    }
+    
+    .download-btn, .copy-btn {
+      background: var(--accent);
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: bold;
+      border: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+    }
+    
+    .copy-btn {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .download-btn:hover, .copy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Government Schemes Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      z-index: 3000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .modal-content {
+      width: 900px;
+      max-width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: #1a1a2e;
+      border: 1px solid var(--government);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 0 50px rgba(255, 107, 107, 0.2);
+      animation: zoomIn 0.3s ease;
+      position: relative;
+    }
+    
+    @keyframes zoomIn {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    
+    .schemes-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .schemes-header h2 {
+      color: white;
+      margin-bottom: 10px;
+      font-size: 2rem;
+      background: linear-gradient(to right, var(--government), #ff9e9e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .scheme-card {
+      background: rgba(255,255,255,0.05);
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .scheme-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--government), #ff9e9e);
+    }
+    
+    .scheme-card:hover {
+      border-color: var(--government);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .scheme-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, var(--government), #ff9e9e);
+      border-radius: 50%;
+      margin: 0 auto 15px auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:bold;
+      color:white;
+      font-size: 1.5rem;
+    }
+    
+    .scheme-name {
+      color: white;
+      font-size: 1.1rem;
+      margin: 0 0 10px 0;
+      font-weight: bold;
+      text-align: center;
+    }
+    
+    .scheme-details {
+      color: #aaa;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+    
+    .scheme-amount {
+      color: var(--government);
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+      text-align: center;
+    }
+    
+    .apply-btn {
+      background: transparent;
+      border: 1px solid var(--government);
+      color: var(--government);
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: block;
+      margin: 0 auto;
+      transition: 0.3s;
+    }
+    
+    .apply-btn:hover {
+      background: var(--government);
+      color: white;
+      transform: translateY(-2px);
+    }
+    
+    .scheme-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    
+    .tag {
+      background: rgba(255, 107, 107, 0.1);
+      color: #ff9e9e;
+      padding: 3px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+    }
+    
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      cursor: pointer;
+      color: #aaa;
+      font-size: 1.5rem;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+    
+    .close-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    .investor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+    
+    .investor-card {
+      background: rgba(255,255,255,0.05);
+      padding: 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .investor-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+    }
+    
+    .investor-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .inv-logo {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(45deg, var(--primary), var(--accent));
+      border-radius: 50%;
+      margin: 0 auto 10px auto;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:bold;
+      color:white;
+      font-size: 1.5rem;
+    }
+    
+    .match-score {
+      color: var(--success);
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+    }
+    
+    .connect-btn {
+      background: transparent;
+      border: 1px solid #555;
+      color: #aaa;
+      padding: 8px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 10px;
+      transition:0.3s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 10px auto 0 auto;
+    }
+    
+    .connect-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--success);
+      color: #000;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transform: translateX(150%);
+      transition: transform 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification.error {
+      background: #ff3333;
+      color: white;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-around;
+      margin: 20px 0;
+      padding: 15px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 10px;
+    }
+    
+    .stat-item {
+      text-align: center;
+    }
+    
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--accent);
+      display: block;
+    }
+    
+    .stat-label {
+      font-size: 0.8rem;
+      color: #aaa;
+    }
+
+    /* Language Switcher */
+    .language-switcher {
+      position: fixed;
+      top: 100px;
+      right: 30px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .language-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.5);
+      border: 2px solid var(--accent);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+    
+    .language-btn.active {
+      background: var(--accent);
+      color: #000;
+      transform: scale(1.1);
+      box-shadow: 0 0 20px var(--accent);
+    }
+    
+    .language-btn:hover:not(.active) {
+      background: rgba(0, 242, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 1024px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      nav {
+        padding: 15px 20px;
+      }
+      
+      .nav-right {
+        flex-wrap: wrap;
+      }
+      
+      .language-switcher {
+        top: 20px;
+        right: 20px;
+        flex-direction: row;
+      }
+      
+      .language-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 0.8rem;
+      }
+    }
+  </style>
 </head>
 <body>
+  <!-- Language Switcher -->
+  <div class="language-switcher">
+    <button class="language-btn active" onclick="setLanguage('en')" title="English">EN</button>
+    <button class="language-btn" onclick="setLanguage('hi')" title="Hindi">हिं</button>
+    <button class="language-btn" onclick="setLanguage('es')" title="Spanish">ES</button>
+    <button class="language-btn" onclick="setLanguage('fr')" title="French">FR</button>
+    <button class="language-btn" onclick="setLanguage('de')" title="German">DE</button>
+  </div>
 
-    <nav>
-        <div class="logo">Grant<span>Her</span>_Workspace</div>
-
-        <div class="nav-right">
-            <a href="learn.html" class="nav-btn academy-btn">🎓 Academy</a>
-            <a href="progress.html" class="nav-btn progress-btn">📊 My Progress</a>
-
-            <div class="user-profile">
-                <span id="user-display">Jane Doe (Verified)</span>
-                <div class="avatar"></div>
-            </div>
-        </div>
-    </nav>
-
-    <div class="perspective-container" id="perspective-container">
-        <div class="workspace" id="workspace">
-
-            <div class="panel-left">
-                <h2>Mission Control</h2>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-                    <div class="input-group">
-                        <div class="label">Document Type</div>
-                        <select id="docType">
-                            <option value="Grant Narrative">Grant Narrative</option>
-                            <option value="Investor Pitch">Investor Pitch</option>
-                            <option value="Bank Loan Application">Loan Application</option>
-                        </select>
-                    </div>
-                    <div class="input-group">
-                        <div class="label">Funding Goal</div>
-                        <input type="text" id="amount" placeholder="$50,000">
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <div class="label">Language</div>
-                    <select id="language">
-                        <option>English</option>
-                        <option>Spanish</option>
-                        <option>Hindi</option>
-                        <option>French</option>
-                    </select>
-                </div>
-
-                <div class="input-group">
-                    <div class="label">Input Idea</div>
-                    <textarea id="ideaInput" placeholder="Describe your business..."></textarea>
-                </div>
-
-                <button class="generate-btn" id="generateBtn" onclick="generate()">
-                    <span id="btnIcon">⚡</span>
-                    <span id="btnText">Initialize AI Agent</span>
-                </button>
-
-                <button class="network-btn" onclick="openNetwork()">
-                    🌐 View Investor Partners
-                </button>
-            </div>
-
-            <div class="panel-right">
-                <div class="ai-loader" id="aiLoader">
-                    <div class="orb"></div>
-                    <div class="loading-text">PROCESSING STRATEGY...</div>
-                </div>
-                <div class="document-paper" id="documentPaper">
-                    <p style="color: #999; text-align: center; margin-top: 40%;">AI Output will materialize here...</p>
-                </div>
-                <div class="download-actions" id="downloadActions">
-                    <button class="download-btn" onclick="window.print()">Save as PDF</button>
-                </div>
-            </div>
-
-        </div>
+  <nav>
+    <div class="logo">
+      <i class="fas fa-robot logo-icon"></i>
+      <span id="nav-title">GrantHer_AI Workspace</span>
     </div>
-
-    <div class="modal" id="networkModal">
-        <div class="modal-content">
-            <span class="close-btn" onclick="closeNetwork()">✕</span>
-            <h2 style="color: white; margin-top: 0;">Verified Investor Network</h2>
-            <p style="color: #aaa;">Based on your industry profile, these partners are a high match.</p>
-
-            <div class="investor-grid">
-                <div class="investor-card">
-                    <div class="inv-logo">YC</div>
-                    <h3 style="color: white; margin: 10px 0;">Y Combinator</h3>
-                    <span class="match-score">98% Match</span>
-                    <p style="color: #888; font-size: 0.8rem;">Focus: Early Stage Tech</p>
-                    <button class="connect-btn">Connect</button>
-                </div>
-                <div class="investor-card">
-                    <div class="inv-logo">S</div>
-                    <h3 style="color: white; margin: 10px 0;">Sequoia</h3>
-                    <span class="match-score">85% Match</span>
-                    <p style="color: #888; font-size: 0.8rem;">Focus: Growth & Scale</p>
-                    <button class="connect-btn">Connect</button>
-                </div>
-                <div class="investor-card">
-                    <div class="inv-logo">BB</div>
-                    <h3 style="color: white; margin: 10px 0;">Backstage Capital</h3>
-                    <span class="match-score">99% Match</span>
-                    <p style="color: #888; font-size: 0.8rem;">Focus: Underrepresented</p>
-                    <button class="connect-btn">Connect</button>
-                </div>
-                <div class="investor-card">
-                    <div class="inv-logo">TS</div>
-                    <h3 style="color: white; margin: 10px 0;">TechStars</h3>
-                    <span class="match-score">92% Match</span>
-                    <p style="color: #888; font-size: 0.8rem;">Focus: Accelerator</p>
-                    <button class="connect-btn">Connect</button>
-                </div>
-            </div>
+    <div class="nav-right">
+      <!-- Government Schemes Button -->
+      <a class="nav-btn government-btn" onclick="openGovernmentSchemes()">
+        <i class="fas fa-landmark"></i> <span id="gov-btn-text">Gov Schemes</span>
+      </a>
+      <a href="learn.html" class="nav-btn academy-btn">
+        <i class="fas fa-graduation-cap"></i> <span id="academy-btn-text">Academy</span>
+      </a>
+      <a href="progress.html" class="nav-btn progress-btn">
+        <i class="fas fa-chart-line"></i> <span id="progress-btn-text">Progress</span>
+      </a>
+      <a href="dashboard.html" class="nav-btn">
+        <i class="fas fa-home"></i> <span id="dashboard-btn-text">Dashboard</span>
+      </a>
+      <div class="user-profile">
+        <div>
+          <div id="user-display">Jane Doe</div>
+          <div style="font-size: 0.8rem; color: var(--accent);" id="user-business">Loading...</div>
         </div>
+        <div class="avatar" id="userAvatar">JD</div>
+      </div>
     </div>
+  </nav>
 
-    <script>
-        const container = document.getElementById('perspective-container');
-        const workspace = document.getElementById('workspace');
-        container.addEventListener('mousemove', (e) => {
-            const xAxis = (window.innerWidth / 2 - e.pageX) / 50;
-            const yAxis = (window.innerHeight / 2 - e.pageY) / 50;
-            workspace.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
-        });
-        container.addEventListener('mouseleave', () => {
-            workspace.style.transform = `rotateY(0deg) rotateX(0deg)`;
-        });
+  <div class="workspace-container">
+    <div class="workspace">
+      <div class="panel-left">
+        <div class="user-badge">
+          <i class="fas fa-user-check" style="color: var(--accent); font-size: 1.5rem;"></i>
+          <div class="user-info">
+            <h3 id="userFullName">Founder Name</h3>
+            <p id="userDetails">Loading profile...</p>
+          </div>
+        </div>
 
-        function openNetwork() {
-            document.getElementById('networkModal').style.display = 'flex';
+        <h2 id="mission-title">Mission Control</h2>
+
+        <div class="stats-bar">
+          <div class="stat-item">
+            <span class="stat-value" id="progressLevel">1</span>
+            <span class="stat-label" id="level-label">Level</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="readinessScore">0%</span>
+            <span class="stat-label" id="readiness-label">Readiness</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="documentsCount">0</span>
+            <span class="stat-label" id="documents-label">Documents</span>
+          </div>
+        </div>
+
+        <!-- Currency Toggle -->
+        <div class="currency-toggle">
+          <div class="currency-label" id="currency-label">Currency:</div>
+          <div class="currency-switch">
+            <div class="currency-option active" onclick="setCurrency('INR')">₹ INR</div>
+            <div class="currency-option" onclick="setCurrency('USD')">$ USD</div>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div class="input-group">
+            <div class="label"><i class="fas fa-file-alt"></i> <span id="doc-type-label">Document Type</span></div>
+            <select id="docType" title="Select document type for generation">
+              <option value="Grant Narrative" data-en="Grant Narrative" data-hi="अनुदान कथा" data-es="Narrativa de Subvención" data-fr="Récit de Subvention" data-de="Förderantrag">Grant Narrative</option>
+              <option value="Investor Pitch" data-en="Investor Pitch" data-hi="निवेशक प्रस्तुति" data-es="Presentación para Inversores" data-fr="Présentation Investisseurs" data-de="Investorenpräsentation">Investor Pitch</option>
+              <option value="Business Plan" data-en="Business Plan" data-hi="व्यवसाय योजना" data-es="Plan de Negocios" data-fr="Plan d'Affaires" data-de="Geschäftsplan">Business Plan</option>
+              <option value="Executive Summary" data-en="Executive Summary" data-hi="कार्यकारी सारांश" data-es="Resumen Ejecutivo" data-fr="Résumé Exécutif" data-de="Management Summary">Executive Summary</option>
+              <option value="Financial Projections" data-en="Financial Projections" data-hi="वित्तीय अनुमान" data-es="Proyecciones Financieras" data-fr="Projections Financières" data-de="Finanzprognosen">Financial Projections</option>
+              <option value="Impact Report" data-en="Impact Report" data-hi="प्रभाव रिपोर्ट" data-es="Informe de Impacto" data-fr="Rapport d'Impact" data-de="Wirkungsbericht">Impact Report</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <div class="label"><i class="fas fa-money-bill-wave"></i> <span id="funding-goal-label">Funding Goal</span></div>
+            <input type="text" id="amount" placeholder="₹50,00,000">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="label"><i class="fas fa-globe"></i> <span id="language-label">Language</span></div>
+          <select id="language" title="Select language for document generation">
+            <option value="English" data-en="English" data-hi="अंग्रेज़ी" data-es="Inglés" data-fr="Anglais" data-de="Englisch">English</option>
+            <option value="Hindi" data-en="Hindi" data-hi="हिंदी" data-es="Hindi" data-fr="Hindi" data-de="Hindi">Hindi</option>
+            <option value="Spanish" data-en="Spanish" data-hi="स्पेनिश" data-es="Español" data-fr="Espagnol" data-de="Spanisch">Spanish</option>
+            <option value="French" data-en="French" data-hi="फ़्रेंच" data-es="Francés" data-fr="Français" data-de="Französisch">French</option>
+            <option value="German" data-en="German" data-hi="जर्मन" data-es="Alemán" data-fr="Allemand" data-de="Deutsch">German</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <div class="label"><i class="fas fa-lightbulb"></i> <span id="ai-presets-label">AI Presets</span></div>
+          <div class="ai-presets">
+            <button class="preset-btn" onclick="loadPreset('pitch')" data-en="Elevator Pitch" data-hi="संक्षिप्त प्रस्तुति" data-es="Pitch Breve" data-fr="Pitch Éclair" data-de="Elevator Pitch">Elevator Pitch</button>
+            <button class="preset-btn" onclick="loadPreset('problem')" data-en="Problem Statement" data-hi="समस्या विवरण" data-es="Declaración del Problema" data-fr="Énoncé du Problème" data-de="Problemstellung">Problem Statement</button>
+            <button class="preset-btn" onclick="loadPreset('solution')" data-en="Solution" data-hi="समाधान" data-es="Solución" data-fr="Solution" data-de="Lösung">Solution</button>
+            <button class="preset-btn" onclick="loadPreset('market')" data-en="Market Analysis" data-hi="बाजार विश्लेषण" data-es="Análisis de Mercado" data-fr="Analyse de Marché" data-de="Marktanalyse">Market Analysis</button>
+            <button class="preset-btn" onclick="loadPreset('team')" data-en="Team Section" data-hi="टीम अनुभाग" data-es="Sección del Equipo" data-fr="Section Équipe" data-de="Team-Abschnitt">Team Section</button>
+            <button class="preset-btn" onclick="loadPreset('financials')" data-en="Financial Ask" data-hi="वित्तीय आवश्यकता" data-es="Solicitud Financiera" data-fr="Demande Financière" data-de="Finanzbedarf">Financial Ask</button>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <div class="label"><i class="fas fa-edit"></i> <span id="idea-input-label">Input Idea / Focus</span></div>
+          <textarea id="ideaInput" placeholder="Describe your business idea, target market, unique value proposition, or specific section you need help with..." data-en="Describe your business idea, target market, unique value proposition, or specific section you need help with..." data-hi="अपने व्यवसाय विचार, लक्षित बाजार, अद्वितीय मूल्य प्रस्ताव, या विशिष्ट अनुभाग का वर्णन करें जिसमें आपको मदद चाहिए..." data-es="Describe tu idea de negocio, mercado objetivo, propuesta de valor única o sección específica en la que necesitas ayuda..." data-fr="Décrivez votre idée d'entreprise, votre marché cible, votre proposition de valeur unique ou la section spécifique pour laquelle vous avez besoin d'aide..." data-de="Beschreiben Sie Ihre Geschäftsidee, Zielmarkt, einzigartiges Wertversprechen oder den spezifischen Abschnitt, bei dem Sie Hilfe benötigen..."></textarea>
+        </div>
+
+        <button class="generate-btn" id="generateBtn" onclick="generateDocument()">
+          <i class="fas fa-bolt" id="btnIcon"></i>
+          <span id="btnText">Initialize AI Agent</span>
+        </button>
+
+        <button class="network-btn" onclick="openNetwork()">
+          <i class="fas fa-network-wired"></i> <span id="network-btn-text">View Investor Network</span>
+        </button>
+      </div>
+
+      <div class="panel-right">
+        <div class="ai-loader" id="aiLoader">
+          <div class="loader-text" id="loader-text">GRANT_HER AI AGENT ACTIVATED</div>
+          <div class="orb"></div>
+          <div class="loading-text" id="loadingText">ANALYZING BUSINESS MODEL...</div>
+          <div class="ai-thoughts" id="aiThoughts">
+            > Processing your business data...<br>
+            > Analyzing market fit...<br>
+            > Structuring narrative...
+          </div>
+        </div>
+        
+        <div class="document-paper" id="documentPaper">
+          <div class="document-header">
+            <h1 id="document-title">AI-Generated Document</h1>
+            <div class="meta" id="document-meta">Powered by GrantHer AI • <span id="docDate">Today</span></div>
+          </div>
+          <p style="color: #999; text-align: center; margin-top: 40%;" id="document-placeholder">
+            <i class="fas fa-magic" style="font-size: 3rem; margin-bottom: 20px; display: block;"></i>
+            <span id="placeholder-text">Your AI-generated document will appear here.<br>Fill in the left panel and click "Initialize AI Agent" to begin.</span>
+          </p>
+        </div>
+        
+        <div class="download-actions" id="downloadActions">
+          <button class="copy-btn" onclick="copyToClipboard()">
+            <i class="fas fa-copy"></i> <span id="copy-btn-text">Copy Text</span>
+          </button>
+          <button class="download-btn" onclick="saveAsPDF()">
+            <i class="fas fa-download"></i> <span id="download-btn-text">Save as PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Government Schemes Modal -->
+  <div class="modal" id="governmentModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeGovernmentSchemes()">✕</span>
+      <div class="schemes-header">
+        <h2><i class="fas fa-female"></i> <span id="schemes-title">Government Schemes for Women Entrepreneurs</span></h2>
+        <p style="color: #aaa;" id="schemes-subtitle">Explore funding opportunities and support programs for women-led businesses in India</p>
+      </div>
+      
+      <div id="schemesGrid" class="schemes-grid">
+        <!-- Dynamic content will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Investor Network Modal -->
+  <div class="modal" id="networkModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeNetwork()">✕</span>
+      <h2 style="color: white; margin-top: 0;" id="investor-title">Verified Investor Network</h2>
+      <p style="color: #aaa;" id="investor-subtitle">Based on your industry and business stage, these partners are a high match.</p>
+      
+      <div id="investorGrid" class="investor-grid">
+        <!-- Dynamic content will be loaded here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="notification" id="notification">
+    <i class="fas fa-check-circle"></i>
+    <span id="notificationText">Document generated successfully!</span>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+  <script>
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAC5jGXFl1fb2lS6hbLOt6z56x5Gqi3iNs",
+      authDomain: "granther.firebaseapp.com",
+      projectId: "granther",
+      storageBucket: "granther.firebasestorage.app",
+      messagingSenderId: "380648664092",
+      appId: "1:380648664092:web:0abb884cd3f264ea8ac3d9",
+      measurementId: "G-0N2HRXVFRP"
+    };
+
+    // Initialize Firebase
+    if (!firebase.apps.length) {
+      firebase.initializeApp(firebaseConfig);
+    }
+
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    let userProfile = null;
+    let userProgress = null;
+    let currentCurrency = 'INR'; // Default to Indian Rupees
+    let currentLanguage = 'en'; // Default language
+    const exchangeRate = 83.5; // Approximate INR to USD exchange rate
+
+    // Multi-language dictionary
+    const translations = {
+      en: {
+        // Navigation
+        "nav-title": "GrantHer_AI Workspace",
+        "gov-btn-text": "Gov Schemes",
+        "academy-btn-text": "Academy",
+        "progress-btn-text": "Progress",
+        "dashboard-btn-text": "Dashboard",
+        
+        // Main content
+        "mission-title": "Mission Control",
+        "level-label": "Level",
+        "readiness-label": "Readiness",
+        "documents-label": "Documents",
+        "currency-label": "Currency:",
+        "doc-type-label": "Document Type",
+        "funding-goal-label": "Funding Goal",
+        "language-label": "Language",
+        "ai-presets-label": "AI Presets",
+        "idea-input-label": "Input Idea / Focus",
+        "network-btn-text": "View Investor Network",
+        "btnText": "Initialize AI Agent",
+        
+        // Document area
+        "document-title": "AI-Generated Document",
+        "document-meta": "Powered by GrantHer AI",
+        "placeholder-text": "Your AI-generated document will appear here.<br>Fill in the left panel and click \"Initialize AI Agent\" to begin.",
+        "copy-btn-text": "Copy Text",
+        "download-btn-text": "Save as PDF",
+        
+        // Modals
+        "schemes-title": "Government Schemes for Women Entrepreneurs",
+        "schemes-subtitle": "Explore funding opportunities and support programs for women-led businesses in India",
+        "investor-title": "Verified Investor Network",
+        "investor-subtitle": "Based on your industry and business stage, these partners are a high match.",
+        
+        // Loading messages
+        "loader-text": "GRANT_HER AI AGENT ACTIVATED",
+        "analyzing": "ANALYZING BUSINESS MODEL...",
+        "structuring": "STRUCTURING NARRATIVE...",
+        "optimizing": "OPTIMIZING FOR FUNDING...",
+        "generating": "GENERATING PROFESSIONAL CONTENT...",
+        "finalizing": "FINALIZING DOCUMENT...",
+        
+        // AI thoughts
+        "ai-thoughts": "> Processing your business data...<br>> Analyzing market fit...<br>> Structuring narrative...",
+        
+        // Placeholders
+        "amount-placeholder-inr": "₹50,00,000",
+        "amount-placeholder-usd": "$50,000",
+        
+        // Notifications
+        "profile-load-error": "Error loading profile",
+        "currency-switched": "Currency switched to",
+        "enter-idea": "Please enter your business idea or select a preset",
+        "document-generated": "generated successfully!",
+        "doc-copied": "Document copied to clipboard!",
+        "copy-failed": "Failed to copy",
+        "pdf-preparing": "Preparing PDF download...",
+        "pdf-ready": "PDF ready! In a full implementation, this would download automatically.",
+        "connection-sent": "Connection request sent to",
+        "redirecting-scheme": "Redirecting to scheme application page...",
+        
+        // Preset buttons
+        "pitch-preset": "Elevator Pitch",
+        "problem-preset": "Problem Statement",
+        "solution-preset": "Solution",
+        "market-preset": "Market Analysis",
+        "team-preset": "Team Section",
+        "financials-preset": "Financial Ask"
+      },
+      
+      hi: {
+        // Navigation
+        "nav-title": "ग्रांटहर_एआई कार्यस्थल",
+        "gov-btn-text": "सरकारी योजनाएं",
+        "academy-btn-text": "अकादमी",
+        "progress-btn-text": "प्रगति",
+        "dashboard-btn-text": "डैशबोर्ड",
+        
+        // Main content
+        "mission-title": "मिशन कंट्रोल",
+        "level-label": "स्तर",
+        "readiness-label": "तत्परता",
+        "documents-label": "दस्तावेज़",
+        "currency-label": "मुद्रा:",
+        "doc-type-label": "दस्तावेज़ प्रकार",
+        "funding-goal-label": "वित्तीय लक्ष्य",
+        "language-label": "भाषा",
+        "ai-presets-label": "एआई प्रीस्ट",
+        "idea-input-label": "विचार इनपुट / फोकस",
+        "network-btn-text": "निवेशक नेटवर्क देखें",
+        "btnText": "एआई एजेंट शुरू करें",
+        
+        // Document area
+        "document-title": "एआई-जनरेटेड दस्तावेज़",
+        "document-meta": "ग्रांटहर एआई द्वारा संचालित",
+        "placeholder-text": "आपका एआई-जनरेटेड दस्तावेज़ यहां दिखाई देगा।<br>बाईं ओर पैनल भरें और \"एआई एजेंट शुरू करें\" पर क्लिक करें।",
+        "copy-btn-text": "टेक्स्ट कॉपी करें",
+        "download-btn-text": "पीडीएफ के रूप में सहेजें",
+        
+        // Modals
+        "schemes-title": "महिला उद्यमियों के लिए सरकारी योजनाएं",
+        "schemes-subtitle": "भारत में महिला-नेतृत्व वाले व्यवसायों के लिए वित्तपोषण अवसरों और सहायता कार्यक्रमों का अन्वेषण करें",
+        "investor-title": "सत्यापित निवेशक नेटवर्क",
+        "investor-subtitle": "आपके उद्योग और व्यवसाय चरण के आधार पर, ये भागीदार उच्च मेल हैं।",
+        
+        // Loading messages
+        "loader-text": "ग्रांट_हर एआई एजेंट सक्रिय",
+        "analyzing": "व्यवसाय मॉडल का विश्लेषण...",
+        "structuring": "कथा संरचना...",
+        "optimizing": "वित्तपोषण के लिए अनुकूलन...",
+        "generating": "पेशेवर सामग्री उत्पन्न...",
+        "finalizing": "दस्तावेज़ अंतिम रूप...",
+        
+        // AI thoughts
+        "ai-thoughts": "> आपके व्यवसाय डेटा की प्रसंस्करण...<br>> बाजार फिट का विश्लेषण...<br>> कथा संरचना...",
+        
+        // Placeholders
+        "amount-placeholder-inr": "₹50,00,000",
+        "amount-placeholder-usd": "$50,000",
+        
+        // Notifications
+        "profile-load-error": "प्रोफ़ाइल लोड करने में त्रुटि",
+        "currency-switched": "मुद्रा बदली गई",
+        "enter-idea": "कृपया अपना व्यवसाय विचार दर्ज करें या कोई प्रीस्ट चुनें",
+        "document-generated": "सफलतापूर्वक उत्पन्न हुआ!",
+        "doc-copied": "दस्तावेज़ क्लिपबोर्ड पर कॉपी किया गया!",
+        "copy-failed": "कॉपी करने में विफल",
+        "pdf-preparing": "पीडीएफ डाउनलोड तैयार हो रहा है...",
+        "pdf-ready": "पीडीएफ तैयार! पूर्ण कार्यान्वयन में, यह स्वचालित रूप से डाउनलोड होगा।",
+        "connection-sent": "कनेक्शन अनुरोध भेजा गया",
+        "redirecting-scheme": "योजना आवेदन पृष्ठ पर पुनर्निर्देशित...",
+        
+        // Preset buttons
+        "pitch-preset": "संक्षिप्त प्रस्तुति",
+        "problem-preset": "समस्या विवरण",
+        "solution-preset": "समाधान",
+        "market-preset": "बाजार विश्लेषण",
+        "team-preset": "टीम अनुभाग",
+        "financials-preset": "वित्तीय आवश्यकता"
+      },
+      
+      es: {
+        // Navigation
+        "nav-title": "Espacio de Trabajo GrantHer_AI",
+        "gov-btn-text": "Esquemas Gubernamentales",
+        "academy-btn-text": "Academia",
+        "progress-btn-text": "Progreso",
+        "dashboard-btn-text": "Panel",
+        
+        // Main content
+        "mission-title": "Control de Misión",
+        "level-label": "Nivel",
+        "readiness-label": "Preparación",
+        "documents-label": "Documentos",
+        "currency-label": "Moneda:",
+        "doc-type-label": "Tipo de Documento",
+        "funding-goal-label": "Objetivo de Financiación",
+        "language-label": "Idioma",
+        "ai-presets-label": "Preajustes de IA",
+        "idea-input-label": "Idea de Entrada / Enfoque",
+        "network-btn-text": "Ver Red de Inversores",
+        "btnText": "Iniciar Agente de IA",
+        
+        // Document area
+        "document-title": "Documento Generado por IA",
+        "document-meta": "Desarrollado por GrantHer AI",
+        "placeholder-text": "Tu documento generado por IA aparecerá aquí.<br>Completa el panel izquierdo y haz clic en \"Iniciar Agente de IA\" para comenzar.",
+        "copy-btn-text": "Copiar Texto",
+        "download-btn-text": "Guardar como PDF",
+        
+        // Modals
+        "schemes-title": "Esquemas Gubernamentales para Mujeres Emprendedoras",
+        "schemes-subtitle": "Explore oportunidades de financiación y programas de apoyo para empresas lideradas por mujeres en la India",
+        "investor-title": "Red de Inversores Verificada",
+        "investor-subtitle": "Según su industria y etapa comercial, estos socios son una coincidencia alta.",
+        
+        // Loading messages
+        "loader-text": "AGENTE DE IA GRANT_HER ACTIVADO",
+        "analyzing": "ANALIZANDO MODELO DE NEGOCIO...",
+        "structuring": "ESTRUCTURANDO NARRATIVA...",
+        "optimizing": "OPTIMIZANDO PARA FINANCIACIÓN...",
+        "generating": "GENERANDO CONTENIDO PROFESIONAL...",
+        "finalizing": "FINALIZANDO DOCUMENTO...",
+        
+        // AI thoughts
+        "ai-thoughts": "> Procesando sus datos comerciales...<br>> Analizando ajuste al mercado...<br>> Estructurando narrativa...",
+        
+        // Placeholders
+        "amount-placeholder-inr": "₹50,00,000",
+        "amount-placeholder-usd": "$50,000",
+        
+        // Notifications
+        "profile-load-error": "Error al cargar perfil",
+        "currency-switched": "Moneda cambiada a",
+        "enter-idea": "Ingrese su idea de negocio o seleccione un preajuste",
+        "document-generated": "¡generado con éxito!",
+        "doc-copied": "¡Documento copiado al portapapeles!",
+        "copy-failed": "Error al copiar",
+        "pdf-preparing": "Preparando descarga de PDF...",
+        "pdf-ready": "¡PDF listo! En una implementación completa, esto se descargaría automáticamente.",
+        "connection-sent": "Solicitud de conexión enviada a",
+        "redirecting-scheme": "Redirigiendo a la página de solicitud de esquema...",
+        
+        // Preset buttons
+        "pitch-preset": "Presentación Breve",
+        "problem-preset": "Declaración del Problema",
+        "solution-preset": "Solución",
+        "market-preset": "Análisis de Mercado",
+        "team-preset": "Sección del Equipo",
+        "financials-preset": "Solicitud Financiera"
+      },
+      
+      fr: {
+        // Navigation
+        "nav-title": "Espace de Travail GrantHer_AI",
+        "gov-btn-text": "Programmes Gouvernementaux",
+        "academy-btn-text": "Académie",
+        "progress-btn-text": "Progrès",
+        "dashboard-btn-text": "Tableau de Bord",
+        
+        // Main content
+        "mission-title": "Contrôle de Mission",
+        "level-label": "Niveau",
+        "readiness-label": "Préparation",
+        "documents-label": "Documents",
+        "currency-label": "Devise:",
+        "doc-type-label": "Type de Document",
+        "funding-goal-label": "Objectif de Financement",
+        "language-label": "Langue",
+        "ai-presets-label": "Préréglages IA",
+        "idea-input-label": "Idée d'Entrée / Focus",
+        "network-btn-text": "Voir le Réseau d'Investisseurs",
+        "btnText": "Initialiser l'Agent IA",
+        
+        // Document area
+        "document-title": "Document Généré par IA",
+        "document-meta": "Propulsé par GrantHer AI",
+        "placeholder-text": "Votre document généré par IA apparaîtra ici.<br>Remplissez le panneau de gauche et cliquez sur \"Initialiser l'Agent IA\" pour commencer.",
+        "copy-btn-text": "Copier le Texte",
+        "download-btn-text": "Enregistrer en PDF",
+        
+        // Modals
+        "schemes-title": "Programmes Gouvernementaux pour les Femmes Entrepreneures",
+        "schemes-subtitle": "Explorez les opportunités de financement et les programmes de soutien pour les entreprises dirigées par des femmes en Inde",
+        "investor-title": "Réseau d'Investisseurs Vérifié",
+        "investor-subtitle": "Sur la base de votre industrie et de votre étape commerciale, ces partenaires sont une correspondance élevée.",
+        
+        // Loading messages
+        "loader-text": "AGENT IA GRANT_HER ACTIVÉ",
+        "analyzing": "ANALYSE DU MODÈLE COMMERCIAL...",
+        "structuring": "STRUCTURATION DU RÉCIT...",
+        "optimizing": "OPTIMISATION POUR LE FINANCEMENT...",
+        "generating": "GÉNÉRATION DE CONTENU PROFESSIONNEL...",
+        "finalizing": "FINALISATION DU DOCUMENT...",
+        
+        // AI thoughts
+        "ai-thoughts": "> Traitement de vos données commerciales...<br>> Analyse de l'adéquation au marché...<br>> Structuration du récit...",
+        
+        // Placeholders
+        "amount-placeholder-inr": "₹50,00,000",
+        "amount-placeholder-usd": "$50,000",
+        
+        // Notifications
+        "profile-load-error": "Erreur de chargement du profil",
+        "currency-switched": "Devise changée en",
+        "enter-idea": "Veuillez entrer votre idée d'entreprise ou sélectionner un préréglage",
+        "document-generated": "généré avec succès !",
+        "doc-copied": "Document copié dans le presse-papiers !",
+        "copy-failed": "Échec de la copie",
+        "pdf-preparing": "Préparation du téléchargement PDF...",
+        "pdf-ready": "PDF prêt ! Dans une implémentation complète, il se téléchargerait automatiquement.",
+        "connection-sent": "Demande de connexion envoyée à",
+        "redirecting-scheme": "Redirection vers la page de demande de programme...",
+        
+        // Preset buttons
+        "pitch-preset": "Pitch Éclair",
+        "problem-preset": "Énoncé du Problème",
+        "solution-preset": "Solution",
+        "market-preset": "Analyse de Marché",
+        "team-preset": "Section Équipe",
+        "financials-preset": "Demande Financière"
+      },
+      
+      de: {
+        // Navigation
+        "nav-title": "GrantHer_AI Arbeitsbereich",
+        "gov-btn-text": "Regierungsprogramme",
+        "academy-btn-text": "Akademie",
+        "progress-btn-text": "Fortschritt",
+        "dashboard-btn-text": "Dashboard",
+        
+        // Main content
+        "mission-title": "Missionskontrolle",
+        "level-label": "Level",
+        "readiness-label": "Bereitschaft",
+        "documents-label": "Dokumente",
+        "currency-label": "Währung:",
+        "doc-type-label": "Dokumenttyp",
+        "funding-goal-label": "Finanzierungsziel",
+        "language-label": "Sprache",
+        "ai-presets-label": "KI-Voreinstellungen",
+        "idea-input-label": "Eingabeidee / Fokus",
+        "network-btn-text": "Investorennetzwerk anzeigen",
+        "btnText": "KI-Agent initialisieren",
+        
+        // Document area
+        "document-title": "KI-generiertes Dokument",
+        "document-meta": "Angetrieben von GrantHer AI",
+        "placeholder-text": "Ihr KI-generiertes Dokument wird hier angezeigt.<br>Füllen Sie das linke Feld aus und klicken Sie auf \"KI-Agent initialisieren\", um zu beginnen.",
+        "copy-btn-text": "Text kopieren",
+        "download-btn-text": "Als PDF speichern",
+        
+        // Modals
+        "schemes-title": "Regierungsprogramme für Unternehmerinnen",
+        "schemes-subtitle": "Entdecken Sie Finanzierungsmöglichkeiten und Unterstützungsprogramme für von Frauen geführte Unternehmen in Indien",
+        "investor-title": "Verifiziertes Investorennetzwerk",
+        "investor-subtitle": "Basierend auf Ihrer Branche und Geschäftsphase sind diese Partner eine hohe Übereinstimmung.",
+        
+        // Loading messages
+        "loader-text": "GRANT_HER KI-AGENT AKTIVIERT",
+        "analyzing": "GESCHÄFTSMODELL ANALYSIEREN...",
+        "structuring": "NARRATIV STRUKTURIEREN...",
+        "optimizing": "FÜR FINANZIERUNG OPTIMIEREN...",
+        "generating": "PROFESSIONELLEN INHALT ERSTELLEN...",
+        "finalizing": "DOKUMENT FINALISIEREN...",
+        
+        // AI thoughts
+        "ai-thoughts": "> Ihre Geschäftsdaten werden verarbeitet...<br>> Marktanpassung wird analysiert...<br>> Narrativ wird strukturiert...",
+        
+        // Placeholders
+        "amount-placeholder-inr": "₹50,00,000",
+        "amount-placeholder-usd": "$50,000",
+        
+        // Notifications
+        "profile-load-error": "Fehler beim Laden des Profils",
+        "currency-switched": "Währung geändert in",
+        "enter-idea": "Bitte geben Sie Ihre Geschäftsidee ein oder wählen Sie eine Voreinstellung",
+        "document-generated": "erfolgreich generiert!",
+        "doc-copied": "Dokument in die Zwischenablage kopiert!",
+        "copy-failed": "Kopieren fehlgeschlagen",
+        "pdf-preparing": "PDF-Download wird vorbereitet...",
+        "pdf-ready": "PDF bereit! In einer vollständigen Implementierung würde dies automatisch heruntergeladen werden.",
+        "connection-sent": "Verbindungsanfrage gesendet an",
+        "redirecting-scheme": "Weiterleitung zur Programmantragsseite...",
+        
+        // Preset buttons
+        "pitch-preset": "Elevator Pitch",
+        "problem-preset": "Problemstellung",
+        "solution-preset": "Lösung",
+        "market-preset": "Marktanalyse",
+        "team-preset": "Team-Abschnitt",
+        "financials-preset": "Finanzbedarf"
+      }
+    };
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Check authentication
+      auth.onAuthStateChanged(async (user) => {
+        if (user) {
+          await loadUserProfile(user.uid);
+          updateUI(user);
+          // Set document date
+          updateDate();
+          // Initialize currency based on user's country
+          initializeCurrency();
+          // Initialize language from localStorage or browser
+          initializeLanguage();
+        } else {
+          // Redirect to login if not authenticated
+          window.location.href = 'login.html';
         }
-        function closeNetwork() {
-            document.getElementById('networkModal').style.display = 'none';
+      });
+    });
+
+    // Update date in current language
+    function updateDate() {
+      const date = new Date();
+      let options;
+      
+      switch(currentLanguage) {
+        case 'hi':
+          options = { year: 'numeric', month: 'long', day: 'numeric' };
+          document.getElementById('docDate').textContent = date.toLocaleDateString('hi-IN', options);
+          break;
+        case 'es':
+          options = { year: 'numeric', month: 'long', day: 'numeric' };
+          document.getElementById('docDate').textContent = date.toLocaleDateString('es-ES', options);
+          break;
+        case 'fr':
+          options = { year: 'numeric', month: 'long', day: 'numeric' };
+          document.getElementById('docDate').textContent = date.toLocaleDateString('fr-FR', options);
+          break;
+        case 'de':
+          options = { year: 'numeric', month: 'long', day: 'numeric' };
+          document.getElementById('docDate').textContent = date.toLocaleDateString('de-DE', options);
+          break;
+        default:
+          options = { year: 'numeric', month: 'long', day: 'numeric' };
+          document.getElementById('docDate').textContent = date.toLocaleDateString('en-US', options);
+      }
+    }
+
+    // Initialize language
+    function initializeLanguage() {
+      // Check localStorage for saved language
+      const savedLanguage = localStorage.getItem('granther_language');
+      if (savedLanguage && translations[savedLanguage]) {
+        currentLanguage = savedLanguage;
+      } else {
+        // Try to detect browser language
+        const browserLang = navigator.language.split('-')[0];
+        if (translations[browserLang]) {
+          currentLanguage = browserLang;
         }
-        window.onclick = function(e) {
-            if (e.target == document.getElementById('networkModal')) closeNetwork();
+      }
+      
+      // Update UI for selected language
+      updateLanguageUI();
+      setActiveLanguageButton();
+    }
+
+    // Set language
+    function setLanguage(lang) {
+      if (!translations[lang]) return;
+      
+      currentLanguage = lang;
+      localStorage.setItem('granther_language', lang);
+      
+      // Update UI
+      updateLanguageUI();
+      setActiveLanguageButton();
+      updateDate();
+      
+      // Update select options
+      updateSelectOptions();
+      
+      showNotification(`Language switched to ${getLanguageName(lang)}`);
+    }
+
+    // Get language name
+    function getLanguageName(code) {
+      const names = {
+        'en': 'English',
+        'hi': 'Hindi',
+        'es': 'Spanish',
+        'fr': 'French',
+        'de': 'German'
+      };
+      return names[code] || 'English';
+    }
+
+    // Update select options based on language
+    function updateSelectOptions() {
+      // Update document type select
+      const docTypeSelect = document.getElementById('docType');
+      const selectedDocType = docTypeSelect.value;
+      
+      for (let option of docTypeSelect.options) {
+        if (option.dataset[currentLanguage]) {
+          option.textContent = option.dataset[currentLanguage];
         }
+      }
+      
+      // Restore selected value
+      docTypeSelect.value = selectedDocType;
+      
+      // Update language select
+      const languageSelect = document.getElementById('language');
+      const selectedLanguage = languageSelect.value;
+      
+      for (let option of languageSelect.options) {
+        if (option.dataset[currentLanguage]) {
+          option.textContent = option.dataset[currentLanguage];
+        }
+      }
+      
+      // Restore selected value
+      languageSelect.value = selectedLanguage;
+    }
 
-        async function generate() {
-            const idea = document.getElementById('ideaInput').value;
-            const docType = document.getElementById('docType').value;
-            const amount = document.getElementById('amount').value;
-            const language = document.getElementById('language').value;
-
-            const btn = document.getElementById('generateBtn');
-            const loader = document.getElementById('aiLoader');
-            const paper = document.getElementById('documentPaper');
-            const actions = document.getElementById('downloadActions');
-
-            if (!idea || !amount) { alert("Please complete inputs."); return; }
-
-            btn.disabled = true;
-            btn.style.opacity = "0.5";
-            paper.style.opacity = "0.1";
-            paper.innerHTML = "";
-            loader.style.display = "flex";
-            actions.style.opacity = "0";
-
-            try {
-                const response = await fetch('http://127.0.0.1:5000/generate-grant', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ idea, doc_type: docType, amount, language })
-                });
-                const data = await response.json();
-                loader.style.display = "none";
-                paper.style.opacity = "1";
-                paper.classList.add("active");
-
-                if (data.result) {
-                    typeWriter(data.result, paper);
-                    actions.style.opacity = "1";
-                } else {
-                    paper.innerText = "Error: " + data.error;
-                }
-
-            } catch (e) {
-                console.error(e);
-                loader.style.display = "none";
-                alert("Backend connection error.");
-            } finally {
-                btn.disabled = false;
-                btn.style.opacity = "1";
+    // Update UI for current language
+    function updateLanguageUI() {
+      const langData = translations[currentLanguage];
+      
+      // Update all elements with data-i18n attribute
+      document.querySelectorAll('[id]').forEach(element => {
+        const key = element.id;
+        if (langData[key]) {
+          if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+            element.placeholder = langData[key];
+          } else if (element.tagName === 'OPTION') {
+            // Options are handled separately
+          } else {
+            // Handle HTML in text
+            if (langData[key].includes('<br>')) {
+              element.innerHTML = langData[key];
+            } else {
+              element.textContent = langData[key];
             }
+          }
         }
-
-        function typeWriter(text, element) {
-            element.innerHTML = "";
-            let i = 0;
-            const speed = 5;
-            function type() {
-                if (i < text.length) {
-                    if (text.charAt(i) === '\n') {
-                        element.innerHTML += '<br>';
-                    } else {
-                        element.innerHTML += text.charAt(i);
-                    }
-                    i++;
-                    setTimeout(type, speed);
-                    element.scrollTop = element.scrollHeight;
-                }
-            }
-            type();
+      });
+      
+      // Update preset buttons
+      document.querySelectorAll('.preset-btn').forEach(btn => {
+        const presetType = btn.getAttribute('onclick').match(/'(\w+)'/)[1];
+        if (langData[`${presetType}-preset`]) {
+          btn.textContent = langData[`${presetType}-preset`];
         }
+      });
+      
+      // Update placeholder text area
+      const ideaInput = document.getElementById('ideaInput');
+      if (langData['idea-input-label']) {
+        ideaInput.placeholder = langData[`idea-input-label`];
+      }
+      
+      // Update amount placeholder based on currency
+      updateAmountPlaceholder();
+    }
 
-        // Read profile from localStorage and update navbar
-        document.addEventListener('DOMContentLoaded', () => {
-            const el = document.getElementById('user-display');
-            try {
-                const stored = localStorage.getItem('granthrProfile');
-                if (stored) {
-                    const profile = JSON.parse(stored);
-                    if (profile.fullname) {
-                        el.textContent = profile.fullname + " (Verified)";
-                    }
-                }
-            } catch (e) {
-                console.error('Profile parse error', e);
-            }
+    // Set active language button
+    function setActiveLanguageButton() {
+      document.querySelectorAll('.language-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.getAttribute('onclick').includes(`'${currentLanguage}'`)) {
+          btn.classList.add('active');
+        }
+      });
+    }
+
+    // Initialize currency based on user's country
+    function initializeCurrency() {
+      if (userProfile?.country) {
+        const country = userProfile.country.toLowerCase();
+        if (country.includes('india') || country.includes('indian')) {
+          setCurrency('INR');
+        } else if (country.includes('usa') || country.includes('united states') || country.includes('us')) {
+          setCurrency('USD');
+        }
+      }
+    }
+
+    // Set currency
+    function setCurrency(currency) {
+      currentCurrency = currency;
+      
+      // Update UI
+      document.querySelectorAll('.currency-option').forEach(option => {
+        option.classList.remove('active');
+      });
+      
+      if (currency === 'INR') {
+        document.querySelector('.currency-option:nth-child(1)').classList.add('active');
+        updateAmountPlaceholder();
+      } else {
+        document.querySelector('.currency-option:nth-child(2)').classList.add('active');
+        updateAmountPlaceholder();
+      }
+      
+      // Convert amount if already entered
+      const amountInput = document.getElementById('amount');
+      if (amountInput.value) {
+        convertCurrency(amountInput.value);
+      }
+      
+      // Save funding goal to Firestore
+      saveFundingGoalToProgress();
+      
+      showNotification(`${translations[currentLanguage]['currency-switched']} ${currency}`);
+    }
+
+    // Update amount placeholder based on language
+    function updateAmountPlaceholder() {
+      const amountInput = document.getElementById('amount');
+      const langData = translations[currentLanguage];
+      
+      if (currentCurrency === 'INR') {
+        amountInput.placeholder = langData['amount-placeholder-inr'] || '₹50,00,000';
+      } else {
+        amountInput.placeholder = langData['amount-placeholder-usd'] || '$50,000';
+      }
+    }
+
+    // Convert amount between currencies
+    function convertCurrency(amount) {
+      const cleanAmount = parseFloat(amount.replace(/[^0-9.-]+/g, ""));
+      if (isNaN(cleanAmount)) return amount;
+      
+      let convertedAmount;
+      if (currentCurrency === 'INR') {
+        // Assuming input was in USD, convert to INR
+        convertedAmount = cleanAmount * exchangeRate;
+        document.getElementById('amount').value = formatCurrency(convertedAmount, 'INR');
+      } else {
+        // Assuming input was in INR, convert to USD
+        convertedAmount = cleanAmount / exchangeRate;
+        document.getElementById('amount').value = formatCurrency(convertedAmount, 'USD');
+      }
+      
+      // Save funding goal to Firestore
+      saveFundingGoalToProgress();
+    }
+
+    // Format currency based on type
+    function formatCurrency(amount, currency) {
+      if (currency === 'INR') {
+        return '₹' + amount.toLocaleString('en-IN', {
+          maximumFractionDigits: 0
         });
-    </script>
+      } else {
+        return '$' + amount.toLocaleString('en-US', {
+          maximumFractionDigits: 0
+        });
+      }
+    }
+
+    // Save funding goal to progress in Firestore
+    async function saveFundingGoalToProgress() {
+      const user = auth.currentUser;
+      if (!user) return;
+      
+      const amountInput = document.getElementById('amount');
+      const amount = amountInput.value.trim();
+      
+      if (!amount) return;
+      
+      try {
+        // Parse the amount
+        const cleanAmount = parseFloat(amount.replace(/[^0-9.-]+/g, ""));
+        if (isNaN(cleanAmount)) return;
+        
+        // Convert to USD for storage (for consistency)
+        let amountInUSD = cleanAmount;
+        if (currentCurrency === 'INR') {
+          amountInUSD = cleanAmount / exchangeRate;
+        }
+        
+        // Update progress in Firestore
+        await db.collection('users').doc(user.uid).set({
+          progress: {
+            fundingGoal: amountInUSD,
+            lastUpdated: firebase.firestore.FieldValue.serverTimestamp(),
+            currency: currentCurrency,
+            localAmount: cleanAmount
+          }
+        }, { merge: true });
+        
+        // Update local progress data
+        if (userProgress) {
+          userProgress.fundingGoal = amountInUSD;
+        }
+        
+        console.log('Funding goal saved to progress:', amountInUSD);
+        
+      } catch (error) {
+        console.error('Error saving funding goal:', error);
+      }
+    }
+
+    // Load user profile from Firestore
+    async function loadUserProfile(userId) {
+      try {
+        const userDoc = await db.collection('users').doc(userId).get();
+        
+        if (userDoc.exists) {
+          userProfile = userDoc.data();
+          userProgress = userProfile.progress || {};
+          updateProfileDisplay();
+          
+          // Load saved funding goal if exists
+          if (userProgress && userProgress.fundingGoal) {
+            let amount = userProgress.fundingGoal;
+            if (userProgress.currency === 'INR' || (!userProgress.currency && currentCurrency === 'INR')) {
+              amount = amount * exchangeRate;
+            }
+            document.getElementById('amount').value = formatCurrency(amount, currentCurrency);
+          }
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+        showNotification(translations[currentLanguage]['profile-load-error'], 'error');
+      }
+    }
+
+    // Update UI with user data
+    function updateUI(user) {
+      // Update user display
+      document.getElementById('user-display').textContent = user.displayName || user.email;
+      document.getElementById('userFullName').textContent = user.displayName || 'Founder';
+      
+      // Set avatar initials
+      const initials = (user.displayName || user.email)
+        .split(' ')
+        .map(n => n[0])
+        .join('')
+        .toUpperCase()
+        .substring(0, 2);
+      
+      document.getElementById('userAvatar').textContent = initials;
+      
+      // Set avatar color
+      const colors = ['#4A90E2', '#357ABD', '#2ECC71', '#E74C3C', '#9B59B6', '#F39C12'];
+      const colorIndex = user.email.length % colors.length;
+      document.getElementById('userAvatar').style.background = colors[colorIndex];
+    }
+
+    // Update profile display
+    function updateProfileDisplay() {
+      if (!userProfile) return;
+      
+      // Update user details
+      const details = [];
+      if (userProfile.role) details.push(userProfile.role);
+      if (userProfile.industry) details.push(userProfile.industry);
+      if (userProfile.businessStage) details.push(userProfile.businessStage);
+      
+      document.getElementById('userDetails').textContent = details.join(' • ') || translations[currentLanguage]['complete-profile'] || 'Complete your profile';
+      document.getElementById('user-business').textContent = userProfile.businessName || translations[currentLanguage]['your-business'] || 'Your Business';
+      
+      // Update progress stats
+      if (userProgress) {
+        document.getElementById('progressLevel').textContent = userProgress.level || 1;
+        document.getElementById('readinessScore').textContent = userProgress.readinessScore ? userProgress.readinessScore + '%' : '0%';
+        document.getElementById('documentsCount').textContent = userProgress.documentsGenerated || 0;
+        
+        // Set funding goal placeholder if available
+        if (userProgress.fundingGoal) {
+          let amount = userProgress.fundingGoal;
+          if (currentCurrency === 'INR') {
+            amount = amount * exchangeRate; // Convert USD to INR
+          }
+          document.getElementById('amount').placeholder = formatCurrency(amount, currentCurrency);
+        }
+      }
+    }
+
+    // Government Schemes
+    function openGovernmentSchemes() {
+      const modal = document.getElementById('governmentModal');
+      const grid = document.getElementById('schemesGrid');
+      
+      // Clear existing content
+      grid.innerHTML = '';
+      
+      // Get schemes based on user profile
+      const schemes = getGovernmentSchemes();
+      schemes.forEach(scheme => {
+        const card = document.createElement('div');
+        card.className = 'scheme-card';
+        card.innerHTML = `
+          <div class="scheme-icon">${scheme.icon}</div>
+          <h3 class="scheme-name">${scheme.name}</h3>
+          <div class="scheme-amount">${formatCurrency(scheme.amount, 'INR')}</div>
+          <p class="scheme-details">${scheme.description}</p>
+          <div class="scheme-tags">
+            ${scheme.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+          </div>
+          <button class="apply-btn" onclick="applyForScheme('${scheme.name}')">
+            <i class="fas fa-arrow-right"></i> ${translations[currentLanguage]['learn-more'] || 'Learn More'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+      
+      modal.style.display = 'flex';
+    }
+
+    function closeGovernmentSchemes() {
+      document.getElementById('governmentModal').style.display = 'none';
+    }
+
+    // Get government schemes based on profile
+    function getGovernmentSchemes() {
+      const industry = userProfile?.industry?.toLowerCase() || '';
+      const stage = userProfile?.businessStage || '';
+      
+      // All Indian government schemes for women entrepreneurs
+      const allSchemes = [
+        {
+          name: "Stand-Up India",
+          icon: "₹",
+          amount: 10000000, // 1 Crore INR
+          description: "Bank loans between ₹10 lakh to ₹1 crore for at least one woman entrepreneur per bank branch for setting up greenfield enterprises.",
+          tags: ["Bank Loan", "Greenfield", "Manufacturing", "Services", "Trading"]
+        },
+        {
+          name: "MUDRA Loans (Shishu/Kishor/Tarun)",
+          icon: "M",
+          amount: 1000000, // 10 Lakhs INR
+          description: "Micro finance for women entrepreneurs under Pradhan Mantri Mudra Yojana for non-farm income generating activities.",
+          tags: ["Micro Finance", "Non-Farm", "Small Business", "Working Capital"]
+        },
+        {
+          name: "Annapurna Scheme",
+          icon: "A",
+          amount: 50000, // 50K INR
+          description: "For women entrepreneurs starting food catering businesses. Loan up to ₹50,000 without collateral.",
+          tags: ["Food Business", "No Collateral", "Small Loan", "Catering"]
+        },
+        {
+          name: "Stree Shakti Package",
+          icon: "S",
+          amount: 5000000, // 50 Lakhs INR
+          description: "Concessional interest rates for women entrepreneurs who have majority shareholding (over 50%) in the business.",
+          tags: ["Concessional Rate", "Majority Women", "All Industries"]
+        },
+        {
+          name: "Mahila Udyam Nidhi",
+          icon: "W",
+          amount: 10000000, // 1 Crore INR
+          description: "Soft loan assistance up to ₹1 crore for women entrepreneurs in manufacturing sector with equity participation.",
+          tags: ["Manufacturing", "Soft Loan", "Equity", "SIDBI"]
+        },
+        {
+          name: "Trade Related Entrepreneurship Assistance (TREAD)",
+          icon: "T",
+          amount: 1000000, // 10 Lakhs INR
+          description: "Government grant up to 30% of project cost (max ₹10 lakhs) for women entrepreneurs in non-farm activities.",
+          tags: ["Grant", "Non-Farm", "30% Subsidy", "MSME"]
+        },
+        {
+          name: "CGTMSE (Credit Guarantee Fund)",
+          icon: "C",
+          amount: 2000000, // 2 Crores INR
+          description: "Collateral-free loans up to ₹2 crores for women entrepreneurs with guarantee cover from government.",
+          tags: ["No Collateral", "Guarantee", "All Sectors", "MSME"]
+        },
+        {
+          name: "NITI Aayog - Women Entrepreneurship Platform",
+          icon: "N",
+          amount: 5000000, // 50 Lakhs INR
+          description: "Comprehensive platform providing funding, mentoring and networking opportunities for women entrepreneurs.",
+          tags: ["Platform", "Mentoring", "Networking", "All Stages"]
+        }
+      ];
+      
+      // Filter schemes based on user profile
+      let filteredSchemes = [...allSchemes];
+      
+      // Filter by industry if specified
+      if (industry) {
+        if (industry.includes('tech') || industry.includes('software') || industry.includes('digital')) {
+          filteredSchemes = filteredSchemes.filter(scheme => 
+            scheme.tags.some(tag => tag === "All Industries" || tag === "All Sectors" || tag === "All Stages")
+          );
+        } else if (industry.includes('food') || industry.includes('catering') || industry.includes('restaurant')) {
+          filteredSchemes = filteredSchemes.filter(scheme => 
+            scheme.tags.some(tag => tag === "Food Business" || tag === "Catering" || tag === "All Industries")
+          );
+        } else if (industry.includes('manufacturing') || industry.includes('production')) {
+          filteredSchemes = filteredSchemes.filter(scheme => 
+            scheme.tags.some(tag => tag === "Manufacturing" || tag === "All Industries")
+          );
+        }
+      }
+      
+      // Filter by stage if specified
+      if (stage) {
+        if (stage.includes('Idea') || stage.includes('Prototype')) {
+          filteredSchemes = filteredSchemes.filter(scheme => 
+            scheme.tags.some(tag => tag === "Small Business" || tag === "Micro Finance" || tag === "All Stages")
+          );
+        } else if (stage.includes('Scaling') || stage.includes('Generating revenue')) {
+          filteredSchemes = filteredSchemes.filter(scheme => 
+            scheme.tags.some(tag => tag === "All Industries" || tag === "All Sectors" || tag === "All Stages")
+          );
+        }
+      }
+      
+      return filteredSchemes.slice(0, 8); // Return top 8 schemes
+    }
+
+    // Apply for scheme
+    function applyForScheme(schemeName) {
+      showNotification(`${translations[currentLanguage]['redirecting-scheme']}`);
+      // In real implementation, this would redirect to the scheme's official website
+      setTimeout(() => {
+        window.open(`https://www.google.com/search?q=${encodeURIComponent(schemeName + ' scheme apply online')}`, '_blank');
+      }, 1000);
+    }
+
+    // AI Presets
+    function loadPreset(presetType) {
+      const presets = {
+        'pitch': `We're building [Product/Service] that helps [Target Audience] solve [Problem] by [Solution]. Unlike [Competitors], we [Differentiator].`,
+        'problem': `Currently, [Target Market] faces [Specific Problem] which results in [Negative Impact]. This costs the industry $[Amount] annually and affects [Number] people.`,
+        'solution': `Our solution [Product Name] addresses [Problem] through [Key Features]. It provides [Benefits] and has been validated by [Proof Points].`,
+        'market': `The total addressable market for [Industry] is $[Amount] growing at [X]% annually. Our beachhead market is [Specific Segment] worth $[Segment Value].`,
+        'team': `Our founding team brings [X] years of combined experience in [Relevant Fields]. We've previously [Accomplishments] and have deep expertise in [Skills].`,
+        'financials': `We're seeking $[Amount] to achieve [Milestones]. This will fund [Use of Funds]. We project [Revenue Numbers] by [Timeline] with [Profit Margin] margins.`
+      };
+      
+      document.getElementById('ideaInput').value = presets[presetType] || '';
+      
+      // Highlight active preset button
+      document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    // Generate Document with AI
+    async function generateDocument() {
+      const idea = document.getElementById('ideaInput').value;
+      const docType = document.getElementById('docType').value;
+      const amount = document.getElementById('amount').value;
+      const language = document.getElementById('language').value;
+
+      const btn = document.getElementById('generateBtn');
+      const loader = document.getElementById('aiLoader');
+      const paper = document.getElementById('documentPaper');
+      const actions = document.getElementById('downloadActions');
+      const loadingText = document.getElementById('loadingText');
+      const aiThoughts = document.getElementById('aiThoughts');
+
+      if (!idea.trim()) {
+        showNotification(translations[currentLanguage]['enter-idea'], 'error');
+        return;
+      }
+
+      // Save funding goal to progress
+      saveFundingGoalToProgress();
+
+      // Update button state
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ' + translations[currentLanguage]['generating'] || 'Generating...';
+      
+      // Show loader with dynamic messages
+      loader.style.display = "flex";
+      paper.style.opacity = "0.1";
+      actions.style.opacity = "0";
+      
+      // Update loading messages in current language
+      const messages = [
+        translations[currentLanguage]['analyzing'] || "ANALYZING BUSINESS MODEL...",
+        translations[currentLanguage]['structuring'] || "STRUCTURING NARRATIVE...",
+        translations[currentLanguage]['optimizing'] || "OPTIMIZING FOR FUNDING...",
+        translations[currentLanguage]['generating'] || "GENERATING PROFESSIONAL CONTENT...",
+        translations[currentLanguage]['finalizing'] || "FINALIZING DOCUMENT..."
+      ];
+      
+      let messageIndex = 0;
+      const messageInterval = setInterval(() => {
+        loadingText.textContent = messages[messageIndex];
+        messageIndex = (messageIndex + 1) % messages.length;
+      }, 2000);
+
+      try {
+        // Simulate AI processing with user data
+        setTimeout(() => {
+          // Generate document based on user profile and inputs
+          const document = generateAIDocument(idea, docType, amount, language);
+          
+          // Clear interval and show document
+          clearInterval(messageInterval);
+          loader.style.display = "none";
+          paper.style.opacity = "1";
+          paper.classList.add("active");
+          paper.innerHTML = document;
+          actions.style.opacity = "1";
+          
+          // Update documents count
+          updateDocumentsCount();
+          
+          // Show success notification
+          showNotification(`${docType} ${translations[currentLanguage]['document-generated']}`);
+          
+          // Save document to history
+          saveToDocumentHistory(docType, amount);
+        }, 3000);
+
+      } catch (error) {
+        console.error('Error generating document:', error);
+        showNotification('Error generating document', 'error');
+      } finally {
+        // Restore button
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-bolt"></i> ' + translations[currentLanguage]['btnText'];
+      }
+    }
+
+    // Generate AI Document (Simulated)
+    function generateAIDocument(idea, docType, amount, language) {
+      const today = new Date().toLocaleDateString(currentLanguage === 'hi' ? 'hi-IN' : 
+                                                 currentLanguage === 'es' ? 'es-ES' :
+                                                 currentLanguage === 'fr' ? 'fr-FR' :
+                                                 currentLanguage === 'de' ? 'de-DE' : 'en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      
+      const businessName = userProfile?.businessName || translations[currentLanguage]['your-business'] || 'Your Business';
+      const industry = userProfile?.industry || translations[currentLanguage]['your-industry'] || 'your industry';
+      const stage = userProfile?.businessStage || translations[currentLanguage]['current-stage'] || 'current stage';
+      let fundingGoal = amount || userProgress?.fundingGoal || '50,000';
+      
+      // Format funding goal with currency symbol
+      if (currentCurrency === 'INR') {
+        // Convert to INR if amount is in USD format
+        if (fundingGoal.includes('$')) {
+          const usdAmount = parseFloat(fundingGoal.replace(/[^0-9.-]+/g, ""));
+          if (!isNaN(usdAmount)) {
+            fundingGoal = formatCurrency(usdAmount * exchangeRate, 'INR');
+          }
+        } else if (!fundingGoal.includes('₹')) {
+          fundingGoal = '₹' + fundingGoal;
+        }
+      } else {
+        // Convert to USD if amount is in INR format
+        if (fundingGoal.includes('₹')) {
+          const inrAmount = parseFloat(fundingGoal.replace(/[^0-9.-]+/g, ""));
+          if (!isNaN(inrAmount)) {
+            fundingGoal = formatCurrency(inrAmount / exchangeRate, 'USD');
+          }
+        } else if (!fundingGoal.includes('$')) {
+          fundingGoal = '$' + fundingGoal;
+        }
+      }
+      
+      // Document templates with translations
+      const templates = {
+        'Grant Narrative': `
+          <div class="document-header">
+            <h1>${translations[currentLanguage]['grant-narrative-title'] || 'Grant Application Narrative'}</h1>
+            <div class="meta">${businessName} • ${today} • ${translations[currentLanguage]['seeking'] || 'Seeking'} ${fundingGoal}</div>
+          </div>
+          
+          <h2>${translations[currentLanguage]['executive-summary'] || 'Executive Summary'}</h2>
+          <p>${businessName} ${translations[currentLanguage]['is-developing'] || 'is developing an innovative solution in the'} ${industry} ${translations[currentLanguage]['sector'] || 'sector'}. ${translations[currentLanguage]['our-business'] || 'Our'} ${stage} ${translations[currentLanguage]['business-addresses'] || 'business addresses critical challenges through'} ${idea.substring(0, 100)}...</p>
+          
+          <h2>${translations[currentLanguage]['problem-statement'] || 'Problem Statement'}</h2>
+          <p>${translations[currentLanguage]['the-industry'] || 'The'} ${industry} ${translations[currentLanguage]['industry-faces'] || 'industry faces significant challenges including'} ${idea}. ${translations[currentLanguage]['these-issues'] || 'These issues result in annual losses exceeding'} $XX ${translations[currentLanguage]['million'] || 'million'} ${translations[currentLanguage]['and-affect'] || 'and affect'} XX% ${translations[currentLanguage]['of-target'] || 'of the target population'}.</p>
+          
+          <h2>${translations[currentLanguage]['proposed-solution'] || 'Proposed Solution'}</h2>
+          <p>${translations[currentLanguage]['our-solution'] || 'Our solution leverages'} ${idea} ${translations[currentLanguage]['to-create'] || 'to create sustainable impact'}. ${translations[currentLanguage]['the-implementation'] || 'The implementation will include'} [${translations[currentLanguage]['specific-activities'] || 'specific activities'}] ${translations[currentLanguage]['resulting-in'] || 'resulting in'} [${translations[currentLanguage]['measurable-outcomes'] || 'measurable outcomes'}]</p>
+          
+          <h2>${translations[currentLanguage]['impact-sustainability'] || 'Impact & Sustainability'}</h2>
+          <p>${translations[currentLanguage]['this-project'] || 'This project will benefit'} [${translations[currentLanguage]['number'] || 'number'}] ${translations[currentLanguage]['individuals-communities'] || 'individuals/communities'} ${translations[currentLanguage]['and-create'] || 'and create'} [${translations[currentLanguage]['specific-impact'] || 'specific social/economic impact'}]. ${translations[currentLanguage]['long-term'] || 'Long-term sustainability is ensured through'} [${translations[currentLanguage]['revenue-model'] || 'revenue model/partnerships'}].</p>
+          
+          <h2>${translations[currentLanguage]['budget-justification'] || 'Budget Justification'}</h2>
+          <p>${translations[currentLanguage]['the-requested'] || 'The requested'} ${fundingGoal} ${translations[currentLanguage]['will-be-allocated'] || 'will be allocated as follows'}:</p>
+          <ul>
+            <li>${translations[currentLanguage]['personnel'] || 'Personnel'}: ${currentCurrency === 'INR' ? '₹' : '$'}XX,XXX</li>
+            <li>${translations[currentLanguage]['equipment'] || 'Equipment'}: ${currentCurrency === 'INR' ? '₹' : '$'}XX,XXX</li>
+            <li>${translations[currentLanguage]['marketing'] || 'Marketing'}: ${currentCurrency === 'INR' ? '₹' : '$'}XX,XXX</li>
+            <li>${translations[currentLanguage]['research'] || 'Research'}: ${currentCurrency === 'INR' ? '₹' : '$'}XX,XXX</li>
+            <li>${translations[currentLanguage]['contingency'] || 'Contingency'}: ${currentCurrency === 'INR' ? '₹' : '$'}XX,XXX</li>
+          </ul>
+          
+          <h2>${translations[currentLanguage]['evaluation-metrics'] || 'Evaluation Metrics'}</h2>
+          <p>${translations[currentLanguage]['success-will-be'] || 'Success will be measured through'}:</p>
+          <ol>
+            <li>[${translations[currentLanguage]['quantitative-metric'] || 'Quantitative Metric'} 1]</li>
+            <li>[${translations[currentLanguage]['qualitative-metric'] || 'Qualitative Metric'} 2]</li>
+            <li>[${translations[currentLanguage]['timeline-milestone'] || 'Timeline Milestone'} 3]</li>
+          </ol>
+        `,
+        
+        'Investor Pitch': `
+          <div class="document-header">
+            <h1>${translations[currentLanguage]['investor-pitch-title'] || 'Investor Pitch Deck'}</h1>
+            <div class="meta">${businessName} • ${today} • ${stage} ${translations[currentLanguage]['stage'] || 'Stage'} • ${translations[currentLanguage]['seeking'] || 'Seeking'} ${fundingGoal}</div>
+          </div>
+          
+          <h2>🚀 ${translations[currentLanguage]['the-opportunity'] || 'The Opportunity'}</h2>
+          <p>${translations[currentLanguage]['were-capturing'] || 'We\'re capturing a'} $XXB ${translations[currentLanguage]['market-in'] || 'market in'} ${industry} ${translations[currentLanguage]['thats-growing'] || 'that\'s growing at'} XX% ${translations[currentLanguage]['annually'] || 'annually'}. ${idea}</p>
+          
+          <h2>💡 ${translations[currentLanguage]['our-solution'] || 'Our Solution'}</h2>
+          <p>${businessName} ${translations[currentLanguage]['solves-pain'] || 'solves'} [${translations[currentLanguage]['pain-point'] || 'pain point'}] ${translations[currentLanguage]['through-unique'] || 'through'} [${translations[currentLanguage]['unique-approach'] || 'unique approach'}]. ${translations[currentLanguage]['weve-developed'] || 'We\'ve developed'} [${translations[currentLanguage]['proprietary-technology'] || 'proprietary technology/method'}] ${translations[currentLanguage]['that-benefit'] || 'that'} [${translations[currentLanguage]['key-benefit'] || 'key benefit'}].</p>
+          
+          <h2>📈 ${translations[currentLanguage]['traction-validation'] || 'Traction & Validation'}</h2>
+          <p>• ${userProgress?.userCount || 'XX'} ${translations[currentLanguage]['active-users'] || 'active users/customers'}<br>
+             • ${currentCurrency === 'INR' ? '₹' : '$'}${userProgress?.monthlyRevenue || 'X,XXX'} ${translations[currentLanguage]['monthly-revenue'] || 'monthly revenue'}<br>
+             • ${userProgress?.readinessScore || 'XX'}% ${translations[currentLanguage]['funding-readiness'] || 'funding readiness score'}<br>
+             • [${translations[currentLanguage]['key-partnerships'] || 'Key partnerships/accolades'}]</p>
+          
+          <h2>🎯 ${translations[currentLanguage]['go-to-market'] || 'Go-to-Market Strategy'}</h2>
+          <p>${translations[currentLanguage]['our-strategy'] || 'Our strategy targets'} [${translations[currentLanguage]['primary-market'] || 'primary market'}] ${translations[currentLanguage]['through-channels'] || 'through'} [${translations[currentLanguage]['channels'] || 'channels'}]. CAC: ${currentCurrency === 'INR' ? '₹' : '$'}XXX • LTV: ${currentCurrency === 'INR' ? '₹' : '$'}X,XXX • ${translations[currentLanguage]['payback'] || 'Payback'}: X ${translations[currentLanguage]['months'] || 'months'}</p>
+          
+          <h2>💰 ${translations[currentLanguage]['financial-projections'] || 'Financial Projections'}</h2>
+          <p><strong>${translations[currentLanguage]['year-1'] || 'Year 1'}:</strong> ${currentCurrency === 'INR' ? '₹' : '$'}XXX,XXX ${translations[currentLanguage]['revenue'] || 'revenue'}<br>
+          <strong>${translations[currentLanguage]['year-2'] || 'Year 2'}:</strong> ${currentCurrency === 'INR' ? '₹' : '$'}X.XM ${translations[currentLanguage]['revenue'] || 'revenue'}<br>
+          <strong>${translations[currentLanguage]['year-3'] || 'Year 3'}:</strong> ${currentCurrency === 'INR' ? '₹' : '$'}X.XM ${translations[currentLanguage]['revenue'] || 'revenue'}</p>
+          
+          <h2>🌟 ${translations[currentLanguage]['the-ask'] || 'The Ask'}</h2>
+          <p>${translations[currentLanguage]['were-raising'] || 'We\'re raising'} ${fundingGoal} ${translations[currentLanguage]['for-specific'] || 'for'} [${translations[currentLanguage]['specific-use'] || 'specific use'}]. ${translations[currentLanguage]['this-values'] || 'This values'} ${businessName} ${translations[currentLanguage]['at-premoney'] || 'at'} ${currentCurrency === 'INR' ? '₹' : '$'}X.XM ${translations[currentLanguage]['pre-money'] || 'pre-money'}.<br>
+          <strong>${translations[currentLanguage]['use-of-funds'] || 'Use of Funds'}:</strong><br>
+          • XX% ${translations[currentLanguage]['product-development'] || 'Product Development'}<br>
+          • XX% ${translations[currentLanguage]['marketing'] || 'Marketing'}<br>
+          • XX% ${translations[currentLanguage]['team-growth'] || 'Team Growth'}<br>
+          • XX% ${translations[currentLanguage]['operational-reserve'] || 'Operational Reserve'}</p>
+          
+          <h2>👥 ${translations[currentLanguage]['the-team'] || 'The Team'}</h2>
+          <p>[${translations[currentLanguage]['founder'] || 'Founder'} 1]: [${translations[currentLanguage]['expertise'] || 'Expertise'}]<br>
+          [${translations[currentLanguage]['founder'] || 'Founder'} 2]: [${translations[currentLanguage]['expertise'] || 'Expertise'}]<br>
+          [${translations[currentLanguage]['advisor'] || 'Advisor'}]: [${translations[currentLanguage]['credibility'] || 'Credibility'}]</p>
+        `
+      };
+      
+      return templates[docType] || templates['Grant Narrative'];
+    }
+
+    // Update documents count
+    function updateDocumentsCount() {
+      const countElement = document.getElementById('documentsCount');
+      let currentCount = parseInt(countElement.textContent) || 0;
+      countElement.textContent = currentCount + 1;
+      
+      // Update in Firestore
+      updateDocumentsCountInFirestore(currentCount + 1);
+    }
+
+    // Update documents count in Firestore
+    async function updateDocumentsCountInFirestore(count) {
+      const user = auth.currentUser;
+      if (!user) return;
+      
+      try {
+        await db.collection('users').doc(user.uid).set({
+          progress: {
+            documentsGenerated: count,
+            lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+          }
+        }, { merge: true });
+        
+        if (userProgress) {
+          userProgress.documentsGenerated = count;
+        }
+      } catch (error) {
+        console.error('Error updating documents count:', error);
+      }
+    }
+
+    // Save document to history
+    async function saveToDocumentHistory(docType, amount) {
+      const user = auth.currentUser;
+      if (!user) return;
+      
+      try {
+        const documentData = {
+          type: docType,
+          amount: amount,
+          content: document.getElementById('documentPaper').innerText.substring(0, 500) + '...',
+          timestamp: firebase.firestore.FieldValue.serverTimestamp(),
+          language: document.getElementById('language').value,
+          currency: currentCurrency
+        };
+        
+        await db.collection('users').doc(user.uid).collection('documents').add(documentData);
+      } catch (error) {
+        console.error('Error saving document history:', error);
+      }
+    }
+
+    // Copy to clipboard
+    function copyToClipboard() {
+      const text = document.getElementById('documentPaper').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        showNotification(translations[currentLanguage]['doc-copied']);
+      }).catch(err => {
+        console.error('Copy failed:', err);
+        showNotification(translations[currentLanguage]['copy-failed'], 'error');
+      });
+    }
+
+    // Save as PDF
+    function saveAsPDF() {
+      const element = document.getElementById('documentPaper');
+      const opt = {
+        margin: 1,
+        filename: `GrantHer_${document.getElementById('docType').value}_${new Date().toISOString().split('T')[0]}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'in', format: 'letter', orientation: 'portrait' }
+      };
+      
+      showNotification(translations[currentLanguage]['pdf-preparing']);
+      
+      // For demo purposes, show success message
+      setTimeout(() => {
+        showNotification(translations[currentLanguage]['pdf-ready']);
+      }, 1000);
+    }
+
+    // Investor Network Modal
+    function openNetwork() {
+      const modal = document.getElementById('networkModal');
+      const grid = document.getElementById('investorGrid');
+      
+      // Clear existing content
+      grid.innerHTML = '';
+      
+      // Add investor cards based on user profile
+      const investors = getRelevantInvestors();
+      investors.forEach(investor => {
+        const card = document.createElement('div');
+        card.className = 'investor-card';
+        card.innerHTML = `
+          <div class="inv-logo">${investor.logo}</div>
+          <h3 style="color: white; margin: 10px 0;">${investor.name}</h3>
+          <span class="match-score">${investor.match}% ${translations[currentLanguage]['match'] || 'Match'}</span>
+          <p style="color: #888; font-size: 0.8rem;">${investor.focus}</p>
+          <button class="connect-btn" onclick="connectInvestor('${investor.name}')">
+            <i class="fas fa-handshake"></i> ${translations[currentLanguage]['connect'] || 'Connect'}
+          </button>
+        `;
+        grid.appendChild(card);
+      });
+      
+      modal.style.display = 'flex';
+    }
+
+    function closeNetwork() {
+      document.getElementById('networkModal').style.display = 'none';
+    }
+
+    // Get relevant investors based on profile
+    function getRelevantInvestors() {
+      const industry = userProfile?.industry?.toLowerCase() || '';
+      const stage = userProfile?.businessStage || '';
+      
+      let investors = [
+        { logo: 'YC', name: 'Y Combinator', match: 98, focus: 'Early Stage Tech' },
+        { logo: 'S', name: 'Sequoia Capital', match: 85, focus: 'Growth & Scale' },
+        { logo: 'BB', name: 'Backstage Capital', match: 99, focus: 'Underrepresented Founders' },
+        { logo: 'TS', name: 'TechStars', match: 92, focus: 'Accelerator Programs' },
+        { logo: 'AF', name: 'Andreessen Horowitz', match: 88, focus: 'Software & Crypto' },
+        { logo: 'GV', name: 'Google Ventures', match: 82, focus: 'Health & AI' }
+      ];
+      
+      // Add Indian investors if user is in India
+      if (userProfile?.country?.toLowerCase().includes('india')) {
+        investors.unshift(
+          { logo: 'AI', name: 'Aavishkaar Group', match: 95, focus: 'Impact Investing India' },
+          { logo: 'AK', name: 'Ankur Capital', match: 90, focus: 'Early Stage India' },
+          { logo: 'VH', name: 'Village Capital', match: 88, focus: 'Emerging Markets' }
+        );
+      }
+      
+      // Adjust matches based on industry
+      if (industry.includes('tech') || industry.includes('software')) {
+        investors[0].match = 99;
+        investors[4].match = 95;
+      }
+      
+      if (industry.includes('health') || industry.includes('medical')) {
+        investors[5].match = 96;
+      }
+      
+      // Adjust based on stage
+      if (stage.includes('Idea') || stage.includes('Prototype')) {
+        investors[0].match += 5;
+        investors[3].match += 5;
+      } else if (stage.includes('Scaling')) {
+        investors[1].match += 10;
+        investors[4].match += 5;
+      }
+      
+      return investors.slice(0, 8); // Return top 8 investors
+    }
+
+    // Connect with investor
+    function connectInvestor(investorName) {
+      showNotification(`${translations[currentLanguage]['connection-sent']} ${investorName}`);
+      // In a real app, this would trigger an email or notification
+    }
+
+    // Notification system
+    function showNotification(message, type = 'success') {
+      const notification = document.getElementById('notification');
+      const text = document.getElementById('notificationText');
+      
+      text.textContent = message;
+      notification.className = 'notification';
+      notification.classList.add(type === 'error' ? 'error' : 'success');
+      notification.classList.add('show');
+      
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+
+    // Close modals when clicking outside
+    window.onclick = function(e) {
+      if (e.target == document.getElementById('governmentModal')) {
+        closeGovernmentSchemes();
+      }
+      if (e.target == document.getElementById('networkModal')) {
+        closeNetwork();
+      }
+    };
+
+    // Export functions for HTML onclick
+    window.openNetwork = openNetwork;
+    window.closeNetwork = closeNetwork;
+    window.openGovernmentSchemes = openGovernmentSchemes;
+    window.closeGovernmentSchemes = closeGovernmentSchemes;
+    window.generateDocument = generateDocument;
+    window.copyToClipboard = copyToClipboard;
+    window.saveAsPDF = saveAsPDF;
+    window.loadPreset = loadPreset;
+    window.connectInvestor = connectInvestor;
+    window.applyForScheme = applyForScheme;
+    window.setCurrency = setCurrency;
+    window.setLanguage = setLanguage;
+  </script>
 </body>
 </html>

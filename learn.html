@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GrantHer Academy</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* --- 1. THEME VARIABLES --- */
         :root {
@@ -42,6 +43,37 @@
         .nav-link.active::after {
             content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
             background: linear-gradient(to right, var(--accent), transparent);
+        }
+
+        /* Language Switcher */
+        .language-switcher {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+        
+        .lang-btn {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #aaa;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .lang-btn.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+        
+        .lang-btn:hover:not(.active) {
+            background: rgba(255,255,255,0.1);
+            color: white;
         }
 
         .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
@@ -160,37 +192,62 @@
         footer { background: rgba(15, 12, 41, 0.9); border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 50px; text-align: center; color: #aaa; margin-top: 80px; }
         .footer-links a { color: var(--primary); text-decoration: none; margin: 0 15px; font-size: 0.9rem; transition: 0.3s; }
         .footer-copy { margin-top: 20px; font-size: 0.8rem; }
+
+        /* Language Flags */
+        .flag-icon {
+            margin-right: 5px;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body>
 
     <nav>
         <div class="logo">Grant<span>Her</span>_Academy</div>
-        <div class="nav-links">
-            <a href="#" class="nav-link active">Courses</a>
-            <a href="#books" class="nav-link">CEO Bookshelf</a>
-            <a href="#mentors" class="nav-link">Mentors</a>
-            <a href="index.html" class="nav-link">Back to Workspace</a>
+        <div style="display: flex; align-items: center;">
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-i18n="nav-courses">Courses</a>
+                <a href="#books" class="nav-link" data-i18n="nav-bookshelf">CEO Bookshelf</a>
+                <a href="#mentors" class="nav-link" data-i18n="nav-mentors">Mentors</a>
+                <a href="index.html" class="nav-link" data-i18n="nav-workspace">Back to Workspace</a>
+            </div>
+            <div class="language-switcher">
+                <button class="lang-btn active" onclick="setLanguage('en')" title="English">
+                    <span class="flag-icon">🇬🇧</span> EN
+                </button>
+                <button class="lang-btn" onclick="setLanguage('hi')" title="Hindi">
+                    <span class="flag-icon">🇮🇳</span> हिं
+                </button>
+                <button class="lang-btn" onclick="setLanguage('es')" title="Spanish">
+                    <span class="flag-icon">🇪🇸</span> ES
+                </button>
+                <button class="lang-btn" onclick="setLanguage('fr')" title="French">
+                    <span class="flag-icon">🇫🇷</span> FR
+                </button>
+                <button class="lang-btn" onclick="setLanguage('de')" title="German">
+                    <span class="flag-icon">🇩🇪</span> DE
+                </button>
+            </div>
         </div>
     </nav>
 
     <div class="container">
         
         <div class="hero">
-            <h1>Master the Business of You</h1>
-            <p>Don't just get funded. Learn how to scale, lead, and sustain your business.</p>
+            <h1 data-i18n="hero-title">Master the Business of You</h1>
+            <p data-i18n="hero-subtitle">Don't just get funded. Learn how to scale, lead, and sustain your business.</p>
         </div>
 
-        <h2 class="section-title">Featured Courses</h2>
+        <h2 class="section-title" data-i18n="courses-title">Featured Courses</h2>
         <div class="course-grid">
             
             <div class="course-card" onclick="openCourseModal('Finance 101', '6 Weeks', ['Cash Flow','Compliance','P&L Deep Dive'])">
                 <div class="thumbnail"><img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=800&q=80"><span class="play-icon">▶</span></div>
                 <div class="card-content">
-                    <span class="badge">Finance 101</span>
-                    <h3>Managing Your First $50k Grant</h3>
+                    <span class="badge" data-i18n="course-finance">Finance 101</span>
+                    <h3 data-i18n="course-finance-title">Managing Your First $50k Grant</h3>
                     <div class="progress-bar-container"><div class="progress-bar" style="width: 50%;" data-progress="50"></div></div>
-                    <span class="progress-text">50% Complete</span>
+                    <span class="progress-text" data-i18n="progress-50">50% Complete</span>
                     <div class="mentor"><img src="https://randomuser.me/api/portraits/women/44.jpg" class="mentor-img"><span class="mentor-name">Sarah Jenkins</span></div>
                 </div>
             </div>
@@ -201,14 +258,14 @@
                     <span class="play-icon">▶</span>
                 </div>
                 <div class="card-content">
-                    <span class="badge">Pitching</span>
-                    <h3>The Perfect 3-Minute Pitch</h3>
+                    <span class="badge" data-i18n="course-pitching">Pitching</span>
+                    <h3 data-i18n="course-pitch-title">The Perfect 3-Minute Pitch</h3>
                     <div class="progress-bar-container"><div class="progress-bar" style="width: 100%;" data-progress="100"></div></div>
-                    <span class="progress-text">100% Complete</span>
+                    <span class="progress-text" data-i18n="progress-100">100% Complete</span>
                     <div class="mentor"><img src="https://randomuser.me/api/portraits/women/68.jpg" class="mentor-img"><span class="mentor-name">Elena Rodriguez</span></div>
                     
                     <button class="cert-btn" onclick="openCertificate('The Perfect 3-Minute Pitch', 'Elena Rodriguez')">
-                        🏆 Claim Certificate
+                        🏆 <span data-i18n="claim-certificate">Claim Certificate</span>
                     </button>
                 </div>
             </div>
@@ -216,59 +273,59 @@
              <div class="course-card" onclick="openCourseModal('Global Scaling', '8 Weeks', ['Market Entry','Logistics'])">
                 <div class="thumbnail"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"><span class="play-icon">▶</span></div>
                 <div class="card-content">
-                    <span class="badge">Strategy</span>
-                    <h3>Scaling from Local to Global</h3>
+                    <span class="badge" data-i18n="course-strategy">Strategy</span>
+                    <h3 data-i18n="course-scaling-title">Scaling from Local to Global</h3>
                     <div class="progress-bar-container"><div class="progress-bar" style="width: 25%;" data-progress="25"></div></div>
-                    <span class="progress-text">25% Complete</span>
+                    <span class="progress-text" data-i18n="progress-25">25% Complete</span>
                     <div class="mentor"><img src="https://randomuser.me/api/portraits/women/90.jpg" class="mentor-img"><span class="mentor-name">Priya Patel</span></div>
                 </div>
             </div>
         </div>
 
         <div class="library-section" id="books">
-            <h2 class="section-title" style="border-left-color: var(--accent);">The CEO's Bookshelf</h2>
+            <h2 class="section-title" style="border-left-color: var(--accent);" data-i18n="bookshelf-title">The CEO's Bookshelf</h2>
             <div class="book-grid">
                 <div class="book-card">
                     <div class="book-cover"><img src="https://upload.wikimedia.org/wikipedia/en/2/2f/Lean_In_Sheryl_Sandberg.jpg" alt="Lean In"></div>
                     <div class="book-title">Lean In</div>
                     <div class="book-author">Sheryl Sandberg</div>
-                    <button class="summary-btn" onclick="openBookModal('Lean In', ['Sit at the table', 'Make your partner a real partner'])">Read Summary</button>
+                    <button class="summary-btn" onclick="openBookModal('Lean In', ['Sit at the table', 'Make your partner a real partner'])" data-i18n="read-summary">Read Summary</button>
                 </div>
                 <div class="book-card">
                     <div class="book-cover"><img src="https://upload.wikimedia.org/wikipedia/en/5/5e/Zero_to_One.jpg" alt="Zero to One"></div>
                     <div class="book-title">Zero to One</div>
                     <div class="book-author">Peter Thiel</div>
-                    <button class="summary-btn" onclick="openBookModal('Zero to One', ['Focus on a niche market', 'Monopoly is the goal'])">Read Summary</button>
+                    <button class="summary-btn" onclick="openBookModal('Zero to One', ['Focus on a niche market', 'Monopoly is the goal'])" data-i18n="read-summary">Read Summary</button>
                 </div>
                 <div class="book-card">
                     <div class="book-cover"><img src="https://upload.wikimedia.org/wikipedia/en/b/b2/Girlboss_Cover.jpg" alt="Girlboss"></div>
                     <div class="book-title">#GIRLBOSS</div>
                     <div class="book-author">Sophia Amoruso</div>
-                    <button class="summary-btn" onclick="openBookModal('#GIRLBOSS', ['Money looks better in the bank', 'Fortune favors the bold'])">Read Summary</button>
+                    <button class="summary-btn" onclick="openBookModal('#GIRLBOSS', ['Money looks better in the bank', 'Fortune favors the bold'])" data-i18n="read-summary">Read Summary</button>
                 </div>
             </div>
         </div>
         
         <div class="mentor-section" id="mentors">
-            <h2 class="section-title">Connect with Mentors</h2>
+            <h2 class="section-title" data-i18n="mentors-title">Connect with Mentors</h2>
             <div class="mentor-grid">
                 <div class="mentor-profile">
                     <img src="https://randomuser.me/api/portraits/women/44.jpg" class="mentor-lg">
                     <h3>Sarah Jenkins</h3>
-                    <p>Ex-CFO, Stripe</p>
-                    <button class="chat-btn" onclick="openChat('Sarah Jenkins', 'Finance Expert')">💬 Message</button>
+                    <p data-i18n="mentor-sarah">Ex-CFO, Stripe</p>
+                    <button class="chat-btn" onclick="openChat('Sarah Jenkins', 'Finance Expert')" data-i18n="message-btn">💬 Message</button>
                 </div>
                 <div class="mentor-profile">
                     <img src="https://randomuser.me/api/portraits/women/68.jpg" class="mentor-lg">
                     <h3>Elena Rodriguez</h3>
-                    <p>Partner, Sequoia</p>
-                    <button class="chat-btn" onclick="openChat('Elena Rodriguez', 'VC Investor')">💬 Message</button>
+                    <p data-i18n="mentor-elena">Partner, Sequoia</p>
+                    <button class="chat-btn" onclick="openChat('Elena Rodriguez', 'VC Investor')" data-i18n="message-btn">💬 Message</button>
                 </div>
                 <div class="mentor-profile">
                     <img src="https://randomuser.me/api/portraits/women/90.jpg" class="mentor-lg">
                     <h3>Priya Patel</h3>
-                    <p>Founder, TechGlobal</p>
-                    <button class="chat-btn" onclick="openChat('Priya Patel', 'Scaling Expert')">💬 Message</button>
+                    <p data-i18n="mentor-priya">Founder, TechGlobal</p>
+                    <button class="chat-btn" onclick="openChat('Priya Patel', 'Scaling Expert')" data-i18n="message-btn">💬 Message</button>
                 </div>
             </div>
         </div>
@@ -298,12 +355,12 @@
             </div>
             
             <div class="chat-container" id="chat-box">
-                <div class="message msg-mentor">Hello! I'm here to help you scale. What's on your mind?</div>
+                <div class="message msg-mentor" data-i18n="chat-greeting">Hello! I'm here to help you scale. What's on your mind?</div>
             </div>
 
             <div class="chat-input-area">
-                <input type="text" id="chat-input" class="chat-input" placeholder="Type your question..." onkeypress="handleEnter(event)">
-                <button class="send-chat-btn" onclick="sendMessage()">Send</button>
+                <input type="text" id="chat-input" class="chat-input" data-i18n-placeholder="chat-placeholder" placeholder="Type your question..." onkeypress="handleEnter(event)">
+                <button class="send-chat-btn" onclick="sendMessage()" data-i18n="chat-send">Send</button>
             </div>
         </div>
     </div>
@@ -312,38 +369,442 @@
         <div class="modal-content" style="background: white; width: 800px; padding: 0; border: none;">
             <span class="close-btn" onclick="closeCert()" style="color: #333; position: absolute; right: 20px; top: 10px;">✕</span>
             <div class="certificate-paper">
-                <div class="cert-title">Certificate of Completion</div>
-                <div class="cert-subtitle">This verifies that</div>
+                <div class="cert-title" data-i18n="cert-title">Certificate of Completion</div>
+                <div class="cert-subtitle" data-i18n="cert-subtitle">This verifies that</div>
                 <div class="cert-name" id="cert-user-name">Jane Doe</div>
                 <div class="cert-body">
-                    Has successfully completed the course <br>
+                    <span data-i18n="cert-body1">Has successfully completed the course</span><br>
                     <strong id="cert-course-name" style="font-size: 1.5rem;">Course Name</strong><br>
-                    Demonstrating excellence and dedication to business growth.
+                    <span data-i18n="cert-body2">Demonstrating excellence and dedication to business growth.</span>
                 </div>
                 <div class="cert-footer">
                     <div>
                         <div class="sign-line" id="cert-instructor">Instructor</div>
-                        <span>Instructor</span>
+                        <span data-i18n="cert-instructor">Instructor</span>
                     </div>
-                    <div class="seal">GrantHer<br>Verified</div>
+                    <div class="seal">GrantHer<br><span data-i18n="cert-verified">Verified</span></div>
                     <div>
                         <div class="sign-line">GrantHer Academy</div>
-                        <span>Platform Director</span>
+                        <span data-i18n="cert-director">Platform Director</span>
                     </div>
                 </div>
             </div>
-            <button class="cta-btn" onclick="window.print()" style="margin: 20px; width: calc(100% - 40px);">🖨️ Print Certificate</button>
+            <button class="cta-btn" onclick="window.print()" style="margin: 20px; width: calc(100% - 40px);" data-i18n="print-certificate">🖨️ Print Certificate</button>
         </div>
     </div>
     
     <footer>
         <div class="footer-links">
-            <a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a>
+            <a href="#" data-i18n="footer-about">About Us</a><a href="#" data-i18n="footer-contact">Contact</a><a href="#" data-i18n="footer-privacy">Privacy Policy</a>
         </div>
-        <p class="footer-copy">© 2025 GrantHer Academy. All rights reserved.</p>
+        <p class="footer-copy" data-i18n="footer-copyright">© 2025 GrantHer Academy. All rights reserved.</p>
     </footer>
 
     <script>
+        // ==================== MULTI-LANGUAGE SUPPORT ====================
+        const translations = {
+            en: {
+                // Navigation
+                "nav-courses": "Courses",
+                "nav-bookshelf": "CEO Bookshelf",
+                "nav-mentors": "Mentors",
+                "nav-workspace": "Back to Workspace",
+                
+                // Hero
+                "hero-title": "Master the Business of You",
+                "hero-subtitle": "Don't just get funded. Learn how to scale, lead, and sustain your business.",
+                
+                // Course section
+                "courses-title": "Featured Courses",
+                "course-finance": "Finance 101",
+                "course-finance-title": "Managing Your First $50k Grant",
+                "course-pitching": "Pitching",
+                "course-pitch-title": "The Perfect 3-Minute Pitch",
+                "course-strategy": "Strategy",
+                "course-scaling-title": "Scaling from Local to Global",
+                "progress-50": "50% Complete",
+                "progress-100": "100% Complete",
+                "progress-25": "25% Complete",
+                "claim-certificate": "Claim Certificate",
+                
+                // Bookshelf
+                "bookshelf-title": "The CEO's Bookshelf",
+                "read-summary": "Read Summary",
+                
+                // Mentors
+                "mentors-title": "Connect with Mentors",
+                "mentor-sarah": "Ex-CFO, Stripe",
+                "mentor-elena": "Partner, Sequoia",
+                "mentor-priya": "Founder, TechGlobal",
+                "message-btn": "💬 Message",
+                
+                // Chat
+                "chat-greeting": "Hello! I'm here to help you scale. What's on your mind?",
+                "chat-placeholder": "Type your question...",
+                "chat-send": "Send",
+                
+                // Certificate
+                "cert-title": "Certificate of Completion",
+                "cert-subtitle": "This verifies that",
+                "cert-body1": "Has successfully completed the course",
+                "cert-body2": "Demonstrating excellence and dedication to business growth.",
+                "cert-instructor": "Instructor",
+                "cert-verified": "Verified",
+                "cert-director": "Platform Director",
+                "print-certificate": "🖨️ Print Certificate",
+                
+                // Footer
+                "footer-about": "About Us",
+                "footer-contact": "Contact",
+                "footer-privacy": "Privacy Policy",
+                "footer-copyright": "© 2025 GrantHer Academy. All rights reserved.",
+                
+                // Modal texts
+                "modal-enroll": "Enroll Now",
+                "modal-buy": "Buy on Amazon",
+                "modal-duration": "Duration: ",
+                "modal-modules": "Course Modules",
+                "modal-takeaways": "Key Takeaways"
+            },
+            
+            hi: {
+                // Navigation
+                "nav-courses": "कोर्स",
+                "nav-bookshelf": "सीईओ पुस्तकालय",
+                "nav-mentors": "मेंटर",
+                "nav-workspace": "कार्यस्थल पर वापस",
+                
+                // Hero
+                "hero-title": "अपने व्यवसाय में महारत हासिल करें",
+                "hero-subtitle": "सिर्फ फंडिंग नहीं, सीखें कि कैसे बढ़ाएं, नेतृत्व करें और अपने व्यवसाय को बनाए रखें।",
+                
+                // Course section
+                "courses-title": "फ़ीचर्ड कोर्स",
+                "course-finance": "वित्त 101",
+                "course-finance-title": "अपने पहले $50k ग्रांट का प्रबंधन",
+                "course-pitching": "पिचिंग",
+                "course-pitch-title": "सही 3-मिनट पिच",
+                "course-strategy": "रणनीति",
+                "course-scaling-title": "स्थानीय से वैश्विक स्तर तक विस्तार",
+                "progress-50": "50% पूर्ण",
+                "progress-100": "100% पूर्ण",
+                "progress-25": "25% पूर्ण",
+                "claim-certificate": "प्रमाणपत्र प्राप्त करें",
+                
+                // Bookshelf
+                "bookshelf-title": "सीईओ की पुस्तकालय",
+                "read-summary": "सारांश पढ़ें",
+                
+                // Mentors
+                "mentors-title": "मेंटर्स से जुड़ें",
+                "mentor-sarah": "पूर्व-सीएफओ, स्ट्राइप",
+                "mentor-elena": "पार्टनर, सेक्वोया",
+                "mentor-priya": "संस्थापक, टेकग्लोबल",
+                "message-btn": "💬 संदेश",
+                
+                // Chat
+                "chat-greeting": "नमस्ते! मैं आपके विस्तार में मदद करने के लिए यहां हूं। क्या चल रहा है?",
+                "chat-placeholder": "अपना प्रश्न टाइप करें...",
+                "chat-send": "भेजें",
+                
+                // Certificate
+                "cert-title": "पूर्णता प्रमाणपत्र",
+                "cert-subtitle": "यह सत्यापित करता है कि",
+                "cert-body1": "ने सफलतापूर्वक पूरा किया है पाठ्यक्रम",
+                "cert-body2": "व्यावसायिक विकास के प्रति उत्कृष्टता और समर्पण का प्रदर्शन।",
+                "cert-instructor": "प्रशिक्षक",
+                "cert-verified": "सत्यापित",
+                "cert-director": "प्लेटफ़ॉर्म निदेशक",
+                "print-certificate": "🖨️ प्रमाणपत्र प्रिंट करें",
+                
+                // Footer
+                "footer-about": "हमारे बारे में",
+                "footer-contact": "संपर्क करें",
+                "footer-privacy": "गोपनीयता नीति",
+                "footer-copyright": "© 2025 ग्रांटहर अकादमी। सर्वाधिकार सुरक्षित।",
+                
+                // Modal texts
+                "modal-enroll": "अभी नामांकन करें",
+                "modal-buy": "अमेज़न पर खरीदें",
+                "modal-duration": "अवधि: ",
+                "modal-modules": "पाठ्यक्रम मॉड्यूल",
+                "modal-takeaways": "मुख्य सीख"
+            },
+            
+            es: {
+                // Navigation
+                "nav-courses": "Cursos",
+                "nav-bookshelf": "Biblioteca del CEO",
+                "nav-mentors": "Mentores",
+                "nav-workspace": "Volver al Espacio de Trabajo",
+                
+                // Hero
+                "hero-title": "Domina el Negocio de Ti Misma",
+                "hero-subtitle": "No solo obtengas financiamiento. Aprende cómo escalar, liderar y sostener tu negocio.",
+                
+                // Course section
+                "courses-title": "Cursos Destacados",
+                "course-finance": "Finanzas 101",
+                "course-finance-title": "Gestionando Tu Primera Subvención de $50k",
+                "course-pitching": "Presentación",
+                "course-pitch-title": "La Presentación Perfecta de 3 Minutos",
+                "course-strategy": "Estrategia",
+                "course-scaling-title": "Escalando de Local a Global",
+                "progress-50": "50% Completado",
+                "progress-100": "100% Completado",
+                "progress-25": "25% Completado",
+                "claim-certificate": "Reclamar Certificado",
+                
+                // Bookshelf
+                "bookshelf-title": "La Biblioteca del CEO",
+                "read-summary": "Leer Resumen",
+                
+                // Mentors
+                "mentors-title": "Conectar con Mentores",
+                "mentor-sarah": "Ex-CFO, Stripe",
+                "mentor-elena": "Socia, Sequoia",
+                "mentor-priya": "Fundadora, TechGlobal",
+                "message-btn": "💬 Mensaje",
+                
+                // Chat
+                "chat-greeting": "¡Hola! Estoy aquí para ayudarte a escalar. ¿En qué estás pensando?",
+                "chat-placeholder": "Escribe tu pregunta...",
+                "chat-send": "Enviar",
+                
+                // Certificate
+                "cert-title": "Certificado de Completación",
+                "cert-subtitle": "Esto verifica que",
+                "cert-body1": "Ha completado exitosamente el curso",
+                "cert-body2": "Demostrando excelencia y dedicación al crecimiento empresarial.",
+                "cert-instructor": "Instructor",
+                "cert-verified": "Verificado",
+                "cert-director": "Directora de Plataforma",
+                "print-certificate": "🖨️ Imprimir Certificado",
+                
+                // Footer
+                "footer-about": "Sobre Nosotros",
+                "footer-contact": "Contacto",
+                "footer-privacy": "Política de Privacidad",
+                "footer-copyright": "© 2025 GrantHer Academy. Todos los derechos reservados.",
+                
+                // Modal texts
+                "modal-enroll": "Inscribirse Ahora",
+                "modal-buy": "Comprar en Amazon",
+                "modal-duration": "Duración: ",
+                "modal-modules": "Módulos del Curso",
+                "modal-takeaways": "Conclusiones Clave"
+            },
+            
+            fr: {
+                // Navigation
+                "nav-courses": "Cours",
+                "nav-bookshelf": "Bibliothèque du PDG",
+                "nav-mentors": "Mentors",
+                "nav-workspace": "Retour à l'Espace de Travail",
+                
+                // Hero
+                "hero-title": "Maîtrisez le Business de Vous-Même",
+                "hero-subtitle": "Ne vous contentez pas de financement. Apprenez à faire évoluer, diriger et soutenir votre entreprise.",
+                
+                // Course section
+                "courses-title": "Cours en Vedette",
+                "course-finance": "Finance 101",
+                "course-finance-title": "Gérer Votre Première Subvention de $50k",
+                "course-pitching": "Présentation",
+                "course-pitch-title": "La Présentation Parfaite de 3 Minutes",
+                "course-strategy": "Stratégie",
+                "course-scaling-title": "Passer du Local au Mondial",
+                "progress-50": "50% Terminé",
+                "progress-100": "100% Terminé",
+                "progress-25": "25% Terminé",
+                "claim-certificate": "Réclamer le Certificat",
+                
+                // Bookshelf
+                "bookshelf-title": "La Bibliothèque du PDG",
+                "read-summary": "Lire le Résumé",
+                
+                // Mentors
+                "mentors-title": "Connecter avec des Mentors",
+                "mentor-sarah": "Ex-CFO, Stripe",
+                "mentor-elena": "Partenaire, Sequoia",
+                "mentor-priya": "Fondatrice, TechGlobal",
+                "message-btn": "💬 Message",
+                
+                // Chat
+                "chat-greeting": "Bonjour ! Je suis là pour vous aider à évoluer. À quoi pensez-vous ?",
+                "chat-placeholder": "Tapez votre question...",
+                "chat-send": "Envoyer",
+                
+                // Certificate
+                "cert-title": "Certificat d'Achèvement",
+                "cert-subtitle": "Ceci certifie que",
+                "cert-body1": "A réussi le cours",
+                "cert-body2": "Démontrant l'excellence et le dévouement à la croissance de l'entreprise.",
+                "cert-instructor": "Instructeur",
+                "cert-verified": "Vérifié",
+                "cert-director": "Directrice de Plateforme",
+                "print-certificate": "🖨️ Imprimer le Certificat",
+                
+                // Footer
+                "footer-about": "À Propos",
+                "footer-contact": "Contact",
+                "footer-privacy": "Politique de Confidentialité",
+                "footer-copyright": "© 2025 GrantHer Academy. Tous droits réservés.",
+                
+                // Modal texts
+                "modal-enroll": "S'inscrire Maintenant",
+                "modal-buy": "Acheter sur Amazon",
+                "modal-duration": "Durée: ",
+                "modal-modules": "Modules du Cours",
+                "modal-takeaways": "Points Clés"
+            },
+            
+            de: {
+                // Navigation
+                "nav-courses": "Kurse",
+                "nav-bookshelf": "CEO-Bibliothek",
+                "nav-mentors": "Mentoren",
+                "nav-workspace": "Zurück zum Arbeitsbereich",
+                
+                // Hero
+                "hero-title": "Meistern Sie Ihr Geschäft",
+                "hero-subtitle": "Erhalten Sie nicht nur Finanzierung. Lernen Sie, wie Sie skalieren, führen und Ihr Geschäft erhalten.",
+                
+                // Course section
+                "courses-title": "Ausgewählte Kurse",
+                "course-finance": "Finanzen 101",
+                "course-finance-title": "Verwalten Sie Ihr erstes $50k Stipendium",
+                "course-pitching": "Präsentation",
+                "course-pitch-title": "Die perfekte 3-Minuten-Präsentation",
+                "course-strategy": "Strategie",
+                "course-scaling-title": "Skalierung von lokal zu global",
+                "progress-50": "50% Abgeschlossen",
+                "progress-100": "100% Abgeschlossen",
+                "progress-25": "25% Abgeschlossen",
+                "claim-certificate": "Zertifikat beanspruchen",
+                
+                // Bookshelf
+                "bookshelf-title": "Die CEO-Bibliothek",
+                "read-summary": "Zusammenfassung lesen",
+                
+                // Mentors
+                "mentors-title": "Mit Mentoren verbinden",
+                "mentor-sarah": "Ex-CFO, Stripe",
+                "mentor-elena": "Partnerin, Sequoia",
+                "mentor-priya": "Gründerin, TechGlobal",
+                "message-btn": "💬 Nachricht",
+                
+                // Chat
+                "chat-greeting": "Hallo! Ich bin hier, um Ihnen beim Skalieren zu helfen. Was beschäftigt Sie?",
+                "chat-placeholder": "Geben Sie Ihre Frage ein...",
+                "chat-send": "Senden",
+                
+                // Certificate
+                "cert-title": "Abschlusszertifikat",
+                "cert-subtitle": "Dies bestätigt, dass",
+                "cert-body1": "Erfolgreich den Kurs abgeschlossen hat",
+                "cert-body2": "Exzellenz und Engagement für das Unternehmenswachstum demonstriert.",
+                "cert-instructor": "Dozent",
+                "cert-verified": "Verifiziert",
+                "cert-director": "Plattformleiterin",
+                "print-certificate": "🖨️ Zertifikat drucken",
+                
+                // Footer
+                "footer-about": "Über uns",
+                "footer-contact": "Kontakt",
+                "footer-privacy": "Datenschutzrichtlinie",
+                "footer-copyright": "© 2025 GrantHer Academy. Alle Rechte vorbehalten.",
+                
+                // Modal texts
+                "modal-enroll": "Jetzt einschreiben",
+                "modal-buy": "Auf Amazon kaufen",
+                "modal-duration": "Dauer: ",
+                "modal-modules": "Kursmodule",
+                "modal-takeaways": "Wesentliche Erkenntnisse"
+            }
+        };
+
+        let currentLanguage = 'en';
+        
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check for saved language preference
+            const savedLanguage = localStorage.getItem('granther_academy_language');
+            if (savedLanguage && translations[savedLanguage]) {
+                setLanguage(savedLanguage);
+            } else {
+                // Try to detect browser language
+                const browserLang = navigator.language.split('-')[0];
+                if (translations[browserLang]) {
+                    setLanguage(browserLang);
+                } else {
+                    setLanguage('en');
+                }
+            }
+        });
+
+        // Set language function
+        function setLanguage(lang) {
+            currentLanguage = lang;
+            localStorage.setItem('granther_academy_language', lang);
+            
+            // Update active language button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update all translatable elements
+            updateLanguageUI();
+        }
+
+        // Update UI with translations
+        function updateLanguageUI() {
+            const langData = translations[currentLanguage];
+            
+            // Update elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (langData[key]) {
+                    element.textContent = langData[key];
+                }
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-i18n-placeholder');
+                if (langData[key]) {
+                    element.placeholder = langData[key];
+                }
+            });
+            
+            // Update chat greeting
+            const chatGreeting = document.querySelector('#chat-box .msg-mentor');
+            if (chatGreeting) {
+                chatGreeting.textContent = langData['chat-greeting'];
+            }
+            
+            // Update modal texts if modal is open
+            updateModalTexts();
+        }
+
+        // Update modal texts based on language
+        function updateModalTexts() {
+            const langData = translations[currentLanguage];
+            
+            // Only update if modal elements exist
+            const modalActionBtn = document.getElementById('modal-action-btn');
+            if (modalActionBtn) {
+                // Check what type of modal is open and update accordingly
+                const modalTitle = document.getElementById('modal-title').textContent;
+                if (modalTitle.includes('Course') || modalTitle.includes('कोर्स') || modalTitle.includes('Curso') || modalTitle.includes('Cours') || modalTitle.includes('Kurs')) {
+                    modalActionBtn.textContent = langData['modal-enroll'];
+                } else if (modalTitle.includes('Book') || modalTitle.includes('पुस्तक') || modalTitle.includes('Libro') || modalTitle.includes('Livre') || modalTitle.includes('Buch')) {
+                    modalActionBtn.textContent = langData['modal-buy'];
+                }
+            }
+        }
+
         // --- 1. GENERAL MODAL LOGIC (Courses/Books) ---
         const infoModal = document.getElementById('infoModal');
         const modalTitle = document.getElementById('modal-title');
@@ -354,24 +815,44 @@
 
         function openCourseModal(title, duration, modules) {
             modalTitle.textContent = title;
-            modalSubtitle.textContent = 'Duration: ' + duration;
-            modalListTitle.textContent = 'Course Modules';
-            modalActionBtn.textContent = 'Enroll Now';
+            modalSubtitle.textContent = translations[currentLanguage]['modal-duration'] + duration;
+            modalListTitle.textContent = translations[currentLanguage]['modal-modules'];
+            modalActionBtn.textContent = translations[currentLanguage]['modal-enroll'];
             modalList.innerHTML = '';
-            modules.forEach(item => { const li = document.createElement('li'); li.textContent = item; modalList.appendChild(li); });
+            modules.forEach(item => { 
+                const li = document.createElement('li'); 
+                li.textContent = item; 
+                modalList.appendChild(li); 
+            });
             infoModal.style.display = 'flex';
         }
+        
         function openBookModal(title, takeaways) {
             modalTitle.textContent = title;
-            modalSubtitle.textContent = 'Key Takeaways';
-            modalListTitle.textContent = 'Top Lessons';
-            modalActionBtn.textContent = 'Buy on Amazon';
+            modalSubtitle.textContent = translations[currentLanguage]['modal-takeaways'];
+            modalListTitle.textContent = translations[currentLanguage]['modal-takeaways'];
+            modalActionBtn.textContent = translations[currentLanguage]['modal-buy'];
             modalList.innerHTML = '';
-            takeaways.forEach(item => { const li = document.createElement('li'); li.innerHTML = `<strong>💡 Insight:</strong> ${item}`; modalList.appendChild(li); });
+            takeaways.forEach(item => { 
+                const li = document.createElement('li'); 
+                li.innerHTML = `<strong>💡 ${currentLanguage === 'hi' ? 'अंतर्दृष्टि:' : 
+                    currentLanguage === 'es' ? 'Perspectiva:' : 
+                    currentLanguage === 'fr' ? 'Perspective:' : 
+                    currentLanguage === 'de' ? 'Erkenntnis:' : 'Insight:'}</strong> ${item}`; 
+                modalList.appendChild(li); 
+            });
             infoModal.style.display = 'flex';
         }
-        function closeInfoModal() { infoModal.style.display = 'none'; }
-        window.onclick = function(event) { if (event.target == infoModal) closeInfoModal(); if(event.target == chatModal) closeChat(); if(event.target == certModal) closeCert(); }
+        
+        function closeInfoModal() { 
+            infoModal.style.display = 'none'; 
+        }
+        
+        window.onclick = function(event) { 
+            if (event.target == infoModal) closeInfoModal(); 
+            if(event.target == chatModal) closeChat(); 
+            if(event.target == certModal) closeCert(); 
+        }
 
         // --- 2. CHAT LOGIC ---
         const chatModal = document.getElementById('chatModal');
@@ -384,32 +865,67 @@
             chatModal.style.display = 'flex';
             mentorNameTitle.textContent = name;
             mentorRoleTitle.textContent = role;
-            chatBox.innerHTML = '<div class="message msg-mentor">Hello! I\'m here to help you scale. What\'s on your mind?</div>';
+            // Update greeting based on language
+            chatBox.innerHTML = `<div class="message msg-mentor">${translations[currentLanguage]['chat-greeting']}</div>`;
         }
-        function closeChat() { chatModal.style.display = 'none'; }
+        
+        function closeChat() { 
+            chatModal.style.display = 'none'; 
+        }
         
         function sendMessage() {
             const text = chatInput.value;
             if(!text) return;
+            
             // User Msg
             chatBox.innerHTML += `<div class="message msg-user">${text}</div>`;
             chatInput.value = '';
             chatBox.scrollTop = chatBox.scrollHeight;
             
-            // Fake AI Reply
+            // Mentor replies based on language
             setTimeout(() => {
-                const replies = [
-                    "That's a great question. In my experience, focusing on unit economics first is key.",
-                    "Have you considered how this impacts your 5-year projection?",
-                    "I'd recommend reading 'Zero to One' for more on that specific topic.",
-                    "Absolutely. Investors love to see traction before scalability."
-                ];
-                const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                const replies = {
+                    en: [
+                        "That's a great question. In my experience, focusing on unit economics first is key.",
+                        "Have you considered how this impacts your 5-year projection?",
+                        "I'd recommend reading 'Zero to One' for more on that specific topic.",
+                        "Absolutely. Investors love to see traction before scalability."
+                    ],
+                    hi: [
+                        "यह एक बेहतरीन सवाल है। मेरे अनुभव में, पहले यूनिट इकोनॉमिक्स पर ध्यान देना महत्वपूर्ण है।",
+                        "क्या आपने सोचा है कि यह आपके 5-वर्षीय प्रोजेक्शन को कैसे प्रभावित करता है?",
+                        "मैं उस विशिष्ट विषय पर अधिक जानकारी के लिए 'ज़ीरो टू वन' पढ़ने की सलाह दूंगा।",
+                        "बिल्कुल। स्केलेबिलिटी से पहले ट्रैक्शन देखना निवेशकों को पसंद आता है।"
+                    ],
+                    es: [
+                        "Esa es una gran pregunta. En mi experiencia, enfocarse primero en la economía unitaria es clave.",
+                        "¿Has considerado cómo esto impacta tu proyección a 5 años?",
+                        "Recomendaría leer 'De Cero a Uno' para más sobre ese tema específico.",
+                        "Absolutamente. A los inversores les encanta ver tracción antes de la escalabilidad."
+                    ],
+                    fr: [
+                        "C'est une excellente question. Selon mon expérience, se concentrer d'abord sur l'économie unitaire est essentiel.",
+                        "Avez-vous considéré comment cela impacte votre projection sur 5 ans?",
+                        "Je recommanderais de lire 'De Zéro à Un' pour en savoir plus sur ce sujet spécifique.",
+                        "Absolument. Les investisseurs adorent voir de la traction avant l'évolutivité."
+                    ],
+                    de: [
+                        "Das ist eine großartige Frage. Meiner Erfahrung nach ist es entscheidend, sich zuerst auf die Stückkostenwirtschaft zu konzentrieren.",
+                        "Haben Sie bedacht, wie sich dies auf Ihre 5-Jahres-Projektion auswirkt?",
+                        "Ich würde empfehlen, 'Zero to One' zu lesen, um mehr zu diesem spezifischen Thema zu erfahren.",
+                        "Absolut. Investoren lieben es, vor der Skalierbarkeit Traktion zu sehen."
+                    ]
+                };
+                
+                const randomReply = replies[currentLanguage][Math.floor(Math.random() * replies[currentLanguage].length)];
                 chatBox.innerHTML += `<div class="message msg-mentor">${randomReply}</div>`;
                 chatBox.scrollTop = chatBox.scrollHeight;
             }, 1500);
         }
-        function handleEnter(e) { if(e.key === 'Enter') sendMessage(); }
+        
+        function handleEnter(e) { 
+            if(e.key === 'Enter') sendMessage(); 
+        }
 
         // --- 3. CERTIFICATE LOGIC ---
         const certModal = document.getElementById('certModal');
@@ -418,7 +934,10 @@
             document.getElementById('cert-instructor').textContent = instructor;
             certModal.style.display = 'flex';
         }
-        function closeCert() { certModal.style.display = 'none'; }
+        
+        function closeCert() { 
+            certModal.style.display = 'none'; 
+        }
 
         // Progress Bar Color
         document.querySelectorAll('.progress-bar').forEach(bar => {

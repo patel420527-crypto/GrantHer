@@ -1,0 +1,22 @@
+{
+  "name": "granther1",
+  "version": "1.0.0",
+  "description": "[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/Y9iW-vs6)\r # 🚀 [Project Name]\r ### Team: [Your Team Name]\r > *A one-sentence tagline or slogan for your project goes here.*",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GDGoC-GalgotiasUniversity/techsprint-2026-team-buzzer.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/GDGoC-GalgotiasUniversity/techsprint-2026-team-buzzer/issues"
+  },
+  "homepage": "https://github.com/GDGoC-GalgotiasUniversity/techsprint-2026-team-buzzer#readme"
+}

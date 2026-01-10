@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GrantHer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo-icon {
+            font-size: 50px;
+            color: #4A90E2;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #4A90E2;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #4A90E2, #357ABD);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-google {
+            background: white;
+            color: #333;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-google:hover {
+            background: #f8f8f8;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #666;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 45%;
+            height: 1px;
+            background: #e0e0e0;
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .message.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .message.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .toggle-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        .toggle-link a {
+            color: #4A90E2;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .profile-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .profile-form {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .profile-form h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            background: white;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            min-height: 100px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <div class="logo-icon">🚀</div>
+            <h1>GrantHer</h1>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <div class="input-group">
+            <input type="email" id="email" placeholder="Email address" required>
+        </div>
+
+        <div class="input-group">
+            <input type="password" id="password" placeholder="Password" required>
+        </div>
+
+        <button class="btn btn-primary" onclick="signIn()">Sign In</button>
+        <button class="btn btn-primary" onclick="signUp()" style="margin-top: 10px;">Create Account</button>
+
+        <div class="divider">or</div>
+
+        <button class="btn btn-google" onclick="signInWithGoogle()">
+            <span style="font-weight: bold; color: #DB4437;">G</span> Sign in with Google
+        </button>
+
+        <div class="toggle-link">
+            <span>Forgot password?</span>
+            <a onclick="resetPassword()">Reset here</a>
+        </div>
+    </div>
+
+    <!-- Profile Completion Modal -->
+    <div id="profileModal" class="profile-modal">
+        <div class="profile-form">
+            <h2>Complete Your Founder Profile</h2>
+            <p style="color: #666; margin-bottom: 20px;">Tell us about yourself to personalize your GrantHer experience</p>
+            
+            <div class="form-row">
+                <div class="input-group">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Full Name</label>
+                    <input type="text" id="profileName" placeholder="Jane Doe" required>
+                </div>
+                <div class="input-group">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Business Name</label>
+                    <input type="text" id="businessName" placeholder="My Startup Ltd." required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">Your Role</label>
+                <select id="role">
+                    <option value="">Select your role</option>
+                    <option value="Solo Founder">Solo Founder</option>
+                    <option value="Co-Founder">Co-Founder</option>
+                    <option value="CEO">CEO</option>
+                    <option value="Director">Director</option>
+                    <option value="Entrepreneur">Entrepreneur</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">Industry</label>
+                <select id="industry">
+                    <option value="">Select industry</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Retail">Retail</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Agriculture">Agriculture</option>
+                    <option value="Manufacturing">Manufacturing</option>
+                    <option value="Services">Services</option>
+                    <option value="Non-Profit">Non-Profit</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="input-group">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Country</label>
+                    <input type="text" id="country" placeholder="e.g., India, USA">
+                </div>
+                <div class="input-group">
+                    <label style="display: block; margin-bottom: 5px; font-weight: 500;">Business Stage</label>
+                    <select id="businessStage">
+                        <option value="">Select stage</option>
+                        <option value="Idea">Idea Stage</option>
+                        <option value="Prototype">Prototype/MVP</option>
+                        <option value="Launched">Launched</option>
+                        <option value="Revenue">Generating Revenue</option>
+                        <option value="Scaling">Scaling</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">Funding Goal</label>
+                <select id="fundingGoal">
+                    <option value="">What are you seeking?</option>
+                    <option value="Grants">Grants</option>
+                    <option value="Angel Investment">Angel Investment</option>
+                    <option value="VC Funding">VC Funding</option>
+                    <option value="Loan">Loan</option>
+                    <option value="Crowdfunding">Crowdfunding</option>
+                    <option value="Not Sure">Not Sure Yet</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label style="display: block; margin-bottom: 5px; font-weight: 500;">Tell us about your impact</label>
+                <textarea id="impact" placeholder="Describe who you serve and the change you create..."></textarea>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveProfile()">Save Profile & Continue</button>
+            <button class="btn" onclick="skipProfile()" style="margin-top: 10px; background: #f8f9fa; color: #666;">Skip for now</button>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <script>
+        // ==================== FIREBASE CONFIG ====================
+        const firebaseConfig = {
+            apiKey: "AIzaSyAC5jGXFl1fb2lS6hbLOt6z56x5Gqi3iNs",
+            authDomain: "granther.firebaseapp.com",
+            projectId: "granther",
+            storageBucket: "granther.firebasestorage.app",
+            messagingSenderId: "380648664092",
+            appId: "1:380648664092:web:0abb884cd3f264ea8ac3d9",
+            measurementId: "G-0N2HRXVFRP"
+        };
+
+        // Initialize Firebase
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        const auth = firebase.auth();
+        const db = firebase.firestore();
+        const provider = new firebase.auth.GoogleAuthProvider();
+
+        // Current user reference
+        let currentUser = null;
+
+        // ==================== AUTH FUNCTIONS ====================
+        async function signIn() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                showMessage('Please enter email and password', 'error');
+                return;
+            }
+
+            showMessage('Signing in...', 'info');
+
+            try {
+                const userCredential = await auth.signInWithEmailAndPassword(email, password);
+                currentUser = userCredential.user;
+                showMessage('Login successful!', 'success');
+                checkUserProfile(currentUser);
+            } catch (error) {
+                showMessage('Login failed: ' + error.message, 'error');
+                console.error('Sign in error:', error);
+            }
+        }
+
+        async function signUp() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            if (!email || !password) {
+                showMessage('Please enter email and password', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            showMessage('Creating account...', 'info');
+
+            try {
+                const userCredential = await auth.createUserWithEmailAndPassword(email, password);
+                currentUser = userCredential.user;
+                showMessage('Account created successfully!', 'success');
+                
+                // Ask for name and show profile modal
+                const name = prompt('What is your name?');
+                if (name) {
+                    // Update display name
+                    await currentUser.updateProfile({
+                        displayName: name
+                    });
+                    document.getElementById('profileName').value = name;
+                }
+                
+                showProfileModal();
+            } catch (error) {
+                showMessage('Sign up failed: ' + error.message, 'error');
+                console.error('Sign up error:', error);
+            }
+        }
+
+        async function signInWithGoogle() {
+            showMessage('Opening Google sign in...', 'info');
+
+            try {
+                const result = await auth.signInWithPopup(provider);
+                currentUser = result.user;
+                showMessage('Google sign in successful!', 'success');
+                checkUserProfile(currentUser);
+            } catch (error) {
+                if (error.code === 'auth/popup-blocked') {
+                    showMessage('Popup was blocked. Please allow popups for this site.', 'error');
+                } else if (error.code === 'auth/unauthorized-domain') {
+                    showMessage(
+                        'Domain not authorized. Please add localhost to Firebase Authorized Domains.',
+                        'error'
+                    );
+                } else {
+                    showMessage('Google sign in failed: ' + error.message, 'error');
+                }
+                console.error('Google sign in error:', error);
+            }
+        }
+
+        async function resetPassword() {
+            const email = document.getElementById('email').value;
+            
+            if (!email) {
+                showMessage('Please enter your email address', 'error');
+                return;
+            }
+
+            try {
+                await auth.sendPasswordResetEmail(email);
+                showMessage('Password reset email sent! Check your inbox.', 'success');
+            } catch (error) {
+                showMessage('Error sending reset email: ' + error.message, 'error');
+            }
+        }
+
+        // ==================== PROFILE FUNCTIONS ====================
+        async function checkUserProfile(user) {
+            try {
+                const userDoc = await db.collection('users').doc(user.uid).get();
+                
+                if (userDoc.exists) {
+                    // User has profile, redirect to dashboard
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    // No profile found, show profile completion
+                    showProfileModal();
+                }
+            } catch (error) {
+                console.error('Error checking profile:', error);
+                showProfileModal();
+            }
+        }
+
+        function showProfileModal() {
+            document.getElementById('profileModal').style.display = 'flex';
+            
+            // Pre-fill with available user data
+            if (currentUser) {
+                document.getElementById('profileName').value = currentUser.displayName || '';
+                document.getElementById('businessName').value = currentUser.email?.split('@')[0] || '';
+            }
+        }
+
+        async function saveProfile() {
+            const profileData = {
+                fullName: document.getElementById('profileName').value,
+                businessName: document.getElementById('businessName').value,
+                role: document.getElementById('role').value,
+                industry: document.getElementById('industry').value,
+                country: document.getElementById('country').value,
+                businessStage: document.getElementById('businessStage').value,
+                fundingGoal: document.getElementById('fundingGoal').value,
+                impact: document.getElementById('impact').value,
+                email: currentUser.email,
+                uid: currentUser.uid,
+                photoURL: currentUser.photoURL || '',
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            // Validate required fields
+            if (!profileData.fullName || !profileData.businessName) {
+                showMessage('Full name and business name are required', 'error');
+                return;
+            }
+
+            try {
+                // Save to Firestore
+                await db.collection('users').doc(currentUser.uid).set(profileData);
+                
+                // Also create a subcollection for user preferences
+                await db.collection('users').doc(currentUser.uid).collection('preferences').doc('settings').set({
+                    emailNotifications: true,
+                    grantAlerts: true,
+                    weeklyDigest: true,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+
+                // Update user display name
+                await currentUser.updateProfile({
+                    displayName: profileData.fullName
+                });
+
+                showMessage('Profile saved successfully!', 'success');
+                document.getElementById('profileModal').style.display = 'none';
+                
+                // Redirect to dashboard
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+
+            } catch (error) {
+                showMessage('Error saving profile: ' + error.message, 'error');
+                console.error('Profile save error:', error);
+            }
+        }
+
+        function skipProfile() {
+            document.getElementById('profileModal').style.display = 'none';
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 500);
+        }
+
+        // ==================== HELPER FUNCTIONS ====================
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.textContent = text;
+            messageDiv.className = `message ${type}`;
+            messageDiv.style.display = 'block';
+
+            // Auto-hide success messages
+            if (type === 'success') {
+                setTimeout(() => {
+                    messageDiv.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // ==================== INITIALIZE ====================
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                currentUser = user;
+                console.log('User is signed in:', user.email);
+                
+                // Check if user needs to complete profile
+                checkUserProfile(user);
+            } else {
+                console.log('No user signed in');
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('profileModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
