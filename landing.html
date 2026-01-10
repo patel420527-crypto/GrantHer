@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrantHer | Powering Female Independence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. CORE VARIABLES --- */
+        :root {
+            --bg-dark: #0f0c29;
+            --primary: #ff00cc;   /* Pink */
+            --accent: #00f2ff;    /* Cyan */
+            --text-light: #ffffff;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            margin: 0; padding: 0;
+            background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- 2. NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px; position: fixed; width: 100%; top: 0; z-index: 1000;
+            background: rgba(15, 12, 41, 0.7); backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05); box-sizing: border-box;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 900; color: white; text-shadow: 0 0 10px rgba(255, 0, 204, 0.5); }
+        .logo span { color: var(--primary); }
+
+        .btn-login {
+            background: transparent; border: 2px solid rgba(255,255,255,0.3); color: white;
+            padding: 10px 25px; border-radius: 30px; font-weight: bold; cursor: pointer; transition: 0.3s;
+        }
+        .btn-login:hover { border-color: var(--primary); color: var(--primary); }
+
+        /* --- 3. HERO SECTION --- */
+        .hero {
+            min-height: 90vh; display: flex; align-items: center; justify-content: center;
+            padding: 100px 50px 50px 50px; perspective: 1000px;
+        }
+
+        .hero-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 50px; max-width: 1200px; width: 100%;
+            align-items: center; transform-style: preserve-3d;
+        }
+
+        .hero-text { z-index: 2; transform: translateZ(40px); }
+
+        .hero-text h1 {
+            font-size: 4.5rem; line-height: 1.1; margin-bottom: 20px;
+            background: linear-gradient(to right, #fff, #b3e5fc);
+            background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .hero-text p { font-size: 1.3rem; color: #ccc; margin-bottom: 40px; max-width: 550px; }
+
+        .btn-group { display: flex; gap: 20px; }
+        
+        .btn-glow {
+            background: linear-gradient(90deg, var(--primary), #9900ff);
+            color: white; border: none; padding: 15px 35px; border-radius: 30px;
+            font-weight: bold; cursor: pointer; 
+            box-shadow: 0 0 20px rgba(255, 0, 204, 0.4); transition: 0.3s;
+        }
+        .btn-glow:hover { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 0, 204, 0.6); }
+
+        .btn-outline {
+            background: transparent; border: 2px solid var(--accent); color: var(--accent);
+            padding: 15px 35px; border-radius: 30px; font-weight: bold; cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-outline:hover { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--accent); }
+
+        /* 3D Visuals */
+        .hero-visual { position: relative; height: 500px; transform-style: preserve-3d; }
+        .glass-card {
+            position: absolute; border-radius: 20px; 
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .card-main {
+            width: 320px; height: 420px; top: 20px; right: 40px;
+            background-image: url('https://images.unsplash.com/photo-1590650516494-0c8e4a4dd67e?auto=format&fit=crop&w=800&q=80');
+            background-size: cover; background-position: center; border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        /* --- 4. GROWTH SECTION (RESTORED) --- */
+        .growth-section {
+            padding: 80px 50px 120px 50px;
+            background: rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .section-title { font-size: 3rem; margin-bottom: 10px; color: white; }
+        .section-subtitle { color: var(--accent); letter-spacing: 2px; text-transform: uppercase; font-weight: bold; margin-bottom: 60px; display: block; font-size: 0.9rem; }
+
+        .growth-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; max-width: 1200px; margin: 0 auto;
+        }
+
+        .growth-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px; border-radius: 20px;
+            transition: 0.4s; position: relative; overflow: hidden;
+            cursor: pointer; text-align: center;
+        }
+
+        .growth-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0); transform-origin: left; transition: 0.4s;
+        }
+
+        .growth-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 242, 255, 0.1);
+        }
+
+        .growth-card:hover::before { transform: scaleX(1); }
+
+        .icon-box { font-size: 3rem; margin-bottom: 20px; display: block; }
+        .growth-card h3 { font-size: 1.5rem; margin-bottom: 15px; color: white; }
+        .growth-card p { color: #aaa; line-height: 1.6; font-size: 0.95rem; }
+
+
+        /* --- 5. DATA MODAL (GRAPH DASHBOARD) --- */
+        .data-modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(15px); z-index: 3000;
+            justify-content: center; align-items: center; overflow-y: auto;
+        }
+
+        .data-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 50px; border-radius: 24px; width: 800px; max-width: 90%;
+            border: 1px solid var(--accent);
+            box-shadow: 0 0 60px rgba(0, 242, 255, 0.15);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .data-grid-layout {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px;
+        }
+
+        .data-card { background: rgba(255,255,255,0.05); padding: 25px; border-radius: 15px; }
+        .data-card h3 { color: var(--accent); margin-top: 0; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        
+        /* CSS GRAPH BARS */
+        .bar-container { margin-bottom: 15px; }
+        .bar-label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 5px; color: #ccc; }
+        .bar-bg { width: 100%; height: 10px; background: rgba(255,255,255,0.1); border-radius: 5px; overflow: hidden; }
+        .bar-fill { height: 100%; border-radius: 5px; animation: grow 1.5s ease-out forwards; }
+        
+        .fill-men { background: #555; width: 0; }
+        .fill-women { background: var(--primary); width: 0; box-shadow: 0 0 10px var(--primary); }
+        .fill-gap { background: var(--accent); width: 0; box-shadow: 0 0 10px var(--accent); }
+        @keyframes grow { from { width: 0; } }
+
+        .challenge-list li { margin-bottom: 10px; color: #ddd; list-style: none; display: flex; align-items: center; }
+        .challenge-list li::before { content: "⚠️"; margin-right: 10px; }
+
+        .close-icon { position: absolute; top: 20px; right: 20px; font-size: 1.5rem; cursor: pointer; color: #fff; transition: 0.3s; }
+        .close-icon:hover { color: var(--primary); transform: rotate(90deg); }
+
+
+        /* --- 6. LOGIN MODAL --- */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: #1a1a2e; padding: 50px; border-radius: 24px; width: 400px; text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .google-btn {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            width: 100%; padding: 15px; border-radius: 12px; border: none;
+            background: white; color: #333; font-weight: bold; cursor: pointer; margin-bottom: 20px;
+        }
+        .modal input { width: 100%; padding: 15px; margin: 10px 0; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white; box-sizing: border-box; }
+        .modal-submit { width: 100%; padding: 15px; background: var(--primary); color: white; border: none; border-radius: 10px; font-weight: bold; margin-top: 20px; cursor: pointer; }
+
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Grant<span>Her</span>.</div>
+        <button class="btn-login" onclick="openLogin()">Log In</button>
+    </nav>
+
+    <section class="hero" id="hero-section">
+        <div class="hero-grid" id="hero-grid">
+            <div class="hero-text">
+                <h1>Closing the Gender<br>Gap with <span style="color: var(--accent);">Data.</span></h1>
+                <p>Women reinvest 90% of their income into their families, yet face the highest barriers to capital. We built GrantHer to change these statistics.</p>
+                
+                <div class="btn-group">
+                    <button class="btn-glow" onclick="openLogin()">Start Building</button>
+                    <button class="btn-outline" onclick="openDataModal()">See the Reality</button>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="glass-card card-main"></div>
+                <div style="position: absolute; bottom: 50px; left: -30px; padding: 20px; background: rgba(0,0,0,0.8); border-radius: 15px; border: 1px solid var(--primary); transform: translateZ(50px);">
+                    <div style="font-size: 0.8rem; color: #aaa;">Global Impact</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: white;">$28 Trillion</div>
+                    <div style="font-size: 0.8rem; color: var(--primary);">Added to GDP by 2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="growth-section">
+        <span class="section-subtitle">WHY THIS MATTERS</span>
+        <h2 class="section-title">Accelerating Female Growth</h2>
+        
+        <div class="growth-grid">
+            <div class="growth-card" onclick="openLogin()">
+                <div class="icon-box">⚡</div>
+                <h3>Speed to Market</h3>
+                <p>Women often balance business with unpaid care. Our AI slashes application time by 90%, letting you focus on scaling your business, not paperwork.</p>
+            </div>
+
+            <div class="growth-card" onclick="openLogin()">
+                <div class="icon-box">⚖️</div>
+                <h3>Removing Bias</h3>
+                <p>The "Old Boys Club" relies on specific jargon. GrantHer restructures your natural language into the exact financial metrics investors respect.</p>
+            </div>
+
+            <div class="growth-card" onclick="openLogin()">
+                <div class="icon-box">💎</div>
+                <h3>Confidence Engine</h3>
+                <p>Imposter syndrome kills dreams. Our AI acts as a Chief Strategy Officer, validating your ideas and proving your numbers before you pitch.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="data-modal" id="dataModal">
+        <div class="data-content">
+            <span class="close-icon" onclick="closeDataModal()">✕</span>
+            <h2 style="font-size: 2rem; margin-top: 0;">Barriers to Female Independence</h2>
+            <p style="color: #aaa;">The system is broken. Here is the data.</p>
+            
+            <div class="data-grid-layout">
+                <div class="data-card">
+                    <h3>The Funding Gap</h3>
+                    <div class="bar-container">
+                        <div class="bar-label"><span>VC Funding for Men</span><span>97.7%</span></div>
+                        <div class="bar-bg"><div class="bar-fill fill-men" style="width: 97.7%;"></div></div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-label"><span style="color: var(--accent);">VC Funding for Women</span><span>2.3%</span></div>
+                        <div class="bar-bg"><div class="bar-fill fill-gap" style="width: 2.3%;"></div></div>
+                    </div>
+
+                    <h3 style="margin-top:30px;">Digital Access</h3>
+                    <div class="bar-container">
+                        <div class="bar-label"><span>Male Internet Access</span><span>62%</span></div>
+                        <div class="bar-bg"><div class="bar-fill fill-men" style="width: 62%;"></div></div>
+                    </div>
+                    <div class="bar-container">
+                        <div class="bar-label"><span style="color: var(--primary);">Female Internet Access</span><span>57%</span></div>
+                        <div class="bar-bg"><div class="bar-fill fill-women" style="width: 57%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="data-card">
+                    <h3>Real World Obstacles</h3>
+                    <ul class="challenge-list" style="padding-left: 0;">
+                        <li>
+                            <div><strong style="color: white; display: block;">Time Poverty</strong><span style="font-size: 0.9rem;">Women perform 3x more unpaid care work, limiting business hours.</span></div>
+                        </li>
+                        <li>
+                            <div><strong style="color: white; display: block;">Lack of Collateral</strong><span style="font-size: 0.9rem;">Inheritance laws often prevent women from owning land for loans.</span></div>
+                        </li>
+                        <li>
+                            <div><strong style="color: white; display: block;">Safety & Mobility</strong><span style="font-size: 0.9rem;">Travel restrictions limit networking and market access.</span></div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div style="margin-top: 30px; text-align: center;">
+                <button class="btn-glow" onclick="closeDataModal(); openLogin();">Solve This With AI</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div style="text-align: right; cursor: pointer; color: #666;" onclick="closeLogin()">✕</div>
+            <h2 style="margin-top: 0; color: white;">Welcome</h2>
+            <p style="color: #aaa; margin-bottom: 30px;">Access the AI Strategist.</p>
+            <button class="google-btn" onclick="login()">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" width="20" alt="G">
+                Continue with Google
+            </button>
+            <form onsubmit="event.preventDefault(); login();">
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit" class="modal-submit">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Hero Parallax
+        const section = document.getElementById('hero-section');
+        const grid = document.getElementById('hero-grid');
+        section.addEventListener('mousemove', (e) => {
+            const x = (window.innerWidth / 2 - e.pageX) / 30;
+            const y = (window.innerHeight / 2 - e.pageY) / 30;
+            grid.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+        });
+
+        // Modals
+        function openLogin() { document.getElementById('loginModal').style.display = 'flex'; }
+        function closeLogin() { document.getElementById('loginModal').style.display = 'none'; }
+        function openDataModal() { document.getElementById('dataModal').style.display = 'flex'; }
+        function closeDataModal() { document.getElementById('dataModal').style.display = 'none'; }
+        function login() {
+            const btn = document.querySelector('.modal-submit');
+            btn.innerText = "Authenticating...";
+            setTimeout(() => { window.location.href = "profile.html"; }, 1000);
+        }
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('loginModal')) closeLogin();
+            if (e.target == document.getElementById('dataModal')) closeDataModal();
+        }
+    </script>
+</body>
+</html>

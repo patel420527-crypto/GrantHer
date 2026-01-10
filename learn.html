@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrantHer Academy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- 1. THEME VARIABLES --- */
+        :root {
+            --bg-dark: #0f0c29;
+            --primary: #ff00cc;   /* Neon Pink */
+            --accent: #00f2ff;    /* Cyan */
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(-45deg, #0f0c29, #24243e, #1a1a2e);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white; margin: 0; min-height: 100vh;
+            line-height: 1.6;
+        }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* --- 2. NAVIGATION --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 20px 50px; background: rgba(15, 12, 41, 0.9); backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05); position: sticky; top:0; z-index: 100;
+        }
+        .logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 1px; }
+        .logo span { color: var(--primary); }
+        .nav-link { 
+            color: #aaa; text-decoration: none; margin-left: 20px; font-weight: bold; transition:0.3s; 
+            padding-bottom: 5px; position: relative;
+        }
+        .nav-link:hover { color: white; }
+        .nav-link.active { color: var(--accent); }
+        .nav-link.active::after {
+            content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px;
+            background: linear-gradient(to right, var(--accent), transparent);
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 50px 20px; }
+
+        /* --- 3. HERO --- */
+        .hero { text-align: center; margin-bottom: 80px; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; background: linear-gradient(to right, #fff, var(--accent)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.2rem; color: #ccc; max-width: 600px; margin: 0 auto; }
+        .section-title { font-size: 1.8rem; margin-bottom: 30px; border-left: 5px solid var(--primary); padding-left: 15px; }
+
+        /* --- 4. COURSE GRID --- */
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-bottom: 100px; }
+        .course-card {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px; overflow: hidden; transition: 0.3s; cursor: pointer; position: relative;
+        }
+        .course-card:hover { transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); border-color: var(--accent); }
+
+        .thumbnail { height: 180px; background: #333; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .thumbnail img { width: 100%; height: 100%; object-fit: cover; opacity: 0.7; transition: 0.3s; }
+        .course-card:hover .thumbnail img { opacity: 1; transform: scale(1.1); }
+        .play-icon { position: absolute; font-size: 3rem; color: white; text-shadow: 0 0 20px rgba(0,0,0,0.5); }
+
+        .card-content { padding: 20px; }
+        .badge { background: var(--primary); color: white; padding: 5px 10px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; }
+        .card-content h3 { margin: 10px 0; font-size: 1.2rem; }
+        .mentor { display: flex; align-items: center; gap: 10px; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+        .mentor-img { width: 30px; height: 30px; border-radius: 50%; background: #ddd; }
+        .mentor-name { font-size: 0.9rem; color: #aaa; }
+
+        .progress-bar-container { height: 5px; background: rgba(0,0,0,0.3); border-radius: 5px; margin-top: 5px; }
+        .progress-bar { height: 100%; border-radius: 5px; background: var(--accent); transition: width 1s ease-out; }
+        .progress-bar[data-progress="100"] { background: var(--primary); }
+        .progress-text { float: right; font-size: 0.75rem; color: var(--accent); margin-top: 5px; }
+
+        /* NEW: CERTIFICATE BUTTON */
+        .cert-btn {
+            background: linear-gradient(90deg, #FFD700, #DAA520);
+            color: #000; border: none; padding: 8px 15px; width: 100%;
+            border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px;
+            display: flex; align-items: center; justify-content: center; gap: 5px;
+        }
+        .cert-btn:hover { transform: scale(1.05); box-shadow: 0 0 15px #FFD700; }
+
+        /* --- 5. BOOKSHELF SECTION --- */
+        .library-section { margin-bottom: 100px; }
+        .book-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .book-card {
+            background: rgba(255,255,255,0.02); border-radius: 15px; padding: 20px;
+            border: 1px solid rgba(255,255,255,0.05); text-align: center; transition: 0.3s;
+        }
+        .book-card:hover { transform: translateY(-10px); background: rgba(255,255,255,0.05); border-color: var(--primary); }
+        .book-cover { width: 140px; height: 210px; background: #444; margin: 0 auto 20px auto; box-shadow: 5px 5px 15px rgba(0,0,0,0.5); border-radius: 5px; overflow: hidden; transition: 0.3s; }
+        .book-cover img { width: 100%; height: 100%; object-fit: cover; }
+        .book-card:hover .book-cover { transform: scale(1.05) rotateY(-10deg); box-shadow: 10px 10px 20px rgba(0,0,0,0.6); }
+        .book-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; color: white; }
+        .book-author { color: var(--accent); font-size: 0.9rem; margin-bottom: 15px; }
+        .summary-btn { background: transparent; border: 1px solid var(--primary); color: white; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; transition: 0.3s; }
+        .summary-btn:hover { background: var(--primary); }
+
+        /* --- 6. MENTORS SECTION WITH CHAT --- */
+        .mentor-section { margin-top: 100px; text-align: center; }
+        .mentor-grid { display: flex; justify-content: center; gap: 50px; margin-top: 50px; flex-wrap: wrap; }
+        .mentor-profile { text-align: center; position: relative; }
+        .mentor-lg { width: 120px; height: 120px; border-radius: 50%; background: #444; margin: 0 auto 20px auto; border: 3px solid var(--accent); object-fit: cover; }
+        .mentor-profile h3 { margin: 0; color: white; }
+        .mentor-profile p { color: var(--primary); font-size: 0.9rem; margin-bottom: 15px; }
+        
+        /* NEW: CHAT BUTTON */
+        .chat-btn {
+            background: transparent; border: 1px solid white; color: white;
+            padding: 5px 15px; border-radius: 20px; cursor: pointer; font-size: 0.8rem; transition: 0.3s;
+        }
+        .chat-btn:hover { background: white; color: #000; }
+
+        /* --- 7. MODALS --- */
+        .modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); backdrop-filter: blur(10px); z-index: 2000;
+            justify-content: center; align-items: center;
+        }
+        .modal-content {
+            width: 700px; max-width: 90%; background: #1a1a2e; border: 1px solid var(--primary);
+            border-radius: 20px; padding: 40px; box-shadow: 0 0 50px rgba(255, 0, 204, 0.2);
+            animation: zoomIn 0.3s ease; max-height: 90vh; overflow-y: auto; position: relative;
+        }
+        @keyframes zoomIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        .close-btn { float: right; cursor: pointer; color: #aaa; font-size: 1.5rem; }
+        .cta-btn { background: linear-gradient(90deg, var(--primary), #9900ff); color: white; border: none; padding: 15px 30px; border-radius: 30px; font-size: 1rem; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: 20px; width: 100%; }
+
+        /* --- 8. CHAT INTERFACE STYLES --- */
+        .chat-container { height: 300px; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; background: rgba(0,0,0,0.3); margin-top: 20px; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .message { max-width: 70%; padding: 10px 15px; border-radius: 15px; font-size: 0.9rem; line-height: 1.4; }
+        .msg-mentor { background: #333; color: white; align-self: flex-start; border-bottom-left-radius: 0; }
+        .msg-user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 0; }
+        
+        .chat-input-area { display: flex; gap: 10px; margin-top: 15px; }
+        .chat-input { flex: 1; padding: 10px; border-radius: 20px; border: 1px solid #555; background: rgba(0,0,0,0.5); color: white; }
+        .send-chat-btn { background: var(--accent); color: #000; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+
+        /* --- 9. CERTIFICATE STYLES --- */
+        .certificate-paper {
+            background: #fff; color: #111; padding: 40px; text-align: center; border: 10px double #DAA520;
+            font-family: 'Playfair Display', serif; position: relative;
+        }
+        .cert-title { font-size: 2.5rem; color: #DAA520; margin-bottom: 10px; }
+        .cert-subtitle { font-size: 1.2rem; margin-bottom: 30px; }
+        .cert-name { font-size: 3rem; font-weight: bold; border-bottom: 2px solid #111; display: inline-block; padding: 0 20px; margin-bottom: 20px; font-style: italic; }
+        .cert-body { font-size: 1.1rem; margin-bottom: 40px; font-family: 'Outfit', sans-serif; }
+        .cert-footer { display: flex; justify-content: space-around; margin-top: 50px; }
+        .sign-line { border-top: 1px solid #111; width: 150px; padding-top: 5px; font-size: 0.9rem; }
+        .seal { width: 80px; height: 80px; background: #DAA520; border-radius: 50%; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.8rem; box-shadow: 0 0 10px rgba(0,0,0,0.3); }
+
+        /* --- FOOTER --- */
+        footer { background: rgba(15, 12, 41, 0.9); border-top: 1px solid rgba(255,255,255,0.05); padding: 40px 50px; text-align: center; color: #aaa; margin-top: 80px; }
+        .footer-links a { color: var(--primary); text-decoration: none; margin: 0 15px; font-size: 0.9rem; transition: 0.3s; }
+        .footer-copy { margin-top: 20px; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Grant<span>Her</span>_Academy</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active">Courses</a>
+            <a href="#books" class="nav-link">CEO Bookshelf</a>
+            <a href="#mentors" class="nav-link">Mentors</a>
+            <a href="index.html" class="nav-link">Back to Workspace</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="hero">
+            <h1>Master the Business of You</h1>
+            <p>Don't just get funded. Learn how to scale, lead, and sustain your business.</p>
+        </div>
+
+        <h2 class="section-title">Featured Courses</h2>
+        <div class="course-grid">
+            
+            <div class="course-card" onclick="openCourseModal('Finance 101', '6 Weeks', ['Cash Flow','Compliance','P&L Deep Dive'])">
+                <div class="thumbnail"><img src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=800&q=80"><span class="play-icon">▶</span></div>
+                <div class="card-content">
+                    <span class="badge">Finance 101</span>
+                    <h3>Managing Your First $50k Grant</h3>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 50%;" data-progress="50"></div></div>
+                    <span class="progress-text">50% Complete</span>
+                    <div class="mentor"><img src="https://randomuser.me/api/portraits/women/44.jpg" class="mentor-img"><span class="mentor-name">Sarah Jenkins</span></div>
+                </div>
+            </div>
+
+            <div class="course-card">
+                <div class="thumbnail" onclick="openCourseModal('Pitch Perfect', '4 Weeks', ['Audience Analysis','Storytelling Hooks'])">
+                    <img src="https://images.unsplash.com/photo-1531545514256-b1400bc00f31?auto=format&fit=crop&w=800&q=80">
+                    <span class="play-icon">▶</span>
+                </div>
+                <div class="card-content">
+                    <span class="badge">Pitching</span>
+                    <h3>The Perfect 3-Minute Pitch</h3>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 100%;" data-progress="100"></div></div>
+                    <span class="progress-text">100% Complete</span>
+                    <div class="mentor"><img src="https://randomuser.me/api/portraits/women/68.jpg" class="mentor-img"><span class="mentor-name">Elena Rodriguez</span></div>
+                    
+                    <button class="cert-btn" onclick="openCertificate('The Perfect 3-Minute Pitch', 'Elena Rodriguez')">
+                        🏆 Claim Certificate
+                    </button>
+                </div>
+            </div>
+
+             <div class="course-card" onclick="openCourseModal('Global Scaling', '8 Weeks', ['Market Entry','Logistics'])">
+                <div class="thumbnail"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"><span class="play-icon">▶</span></div>
+                <div class="card-content">
+                    <span class="badge">Strategy</span>
+                    <h3>Scaling from Local to Global</h3>
+                    <div class="progress-bar-container"><div class="progress-bar" style="width: 25%;" data-progress="25"></div></div>
+                    <span class="progress-text">25% Complete</span>
+                    <div class="mentor"><img src="https://randomuser.me/api/portraits/women/90.jpg" class="mentor-img"><span class="mentor-name">Priya Patel</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="library-section" id="books">
+            <h2 class="section-title" style="border-left-color: var(--accent);">The CEO's Bookshelf</h2>
+            <div class="book-grid">
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://upload.wikimedia.org/wikipedia/en/2/2f/Lean_In_Sheryl_Sandberg.jpg" alt="Lean In"></div>
+                    <div class="book-title">Lean In</div>
+                    <div class="book-author">Sheryl Sandberg</div>
+                    <button class="summary-btn" onclick="openBookModal('Lean In', ['Sit at the table', 'Make your partner a real partner'])">Read Summary</button>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://upload.wikimedia.org/wikipedia/en/5/5e/Zero_to_One.jpg" alt="Zero to One"></div>
+                    <div class="book-title">Zero to One</div>
+                    <div class="book-author">Peter Thiel</div>
+                    <button class="summary-btn" onclick="openBookModal('Zero to One', ['Focus on a niche market', 'Monopoly is the goal'])">Read Summary</button>
+                </div>
+                <div class="book-card">
+                    <div class="book-cover"><img src="https://upload.wikimedia.org/wikipedia/en/b/b2/Girlboss_Cover.jpg" alt="Girlboss"></div>
+                    <div class="book-title">#GIRLBOSS</div>
+                    <div class="book-author">Sophia Amoruso</div>
+                    <button class="summary-btn" onclick="openBookModal('#GIRLBOSS', ['Money looks better in the bank', 'Fortune favors the bold'])">Read Summary</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mentor-section" id="mentors">
+            <h2 class="section-title">Connect with Mentors</h2>
+            <div class="mentor-grid">
+                <div class="mentor-profile">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" class="mentor-lg">
+                    <h3>Sarah Jenkins</h3>
+                    <p>Ex-CFO, Stripe</p>
+                    <button class="chat-btn" onclick="openChat('Sarah Jenkins', 'Finance Expert')">💬 Message</button>
+                </div>
+                <div class="mentor-profile">
+                    <img src="https://randomuser.me/api/portraits/women/68.jpg" class="mentor-lg">
+                    <h3>Elena Rodriguez</h3>
+                    <p>Partner, Sequoia</p>
+                    <button class="chat-btn" onclick="openChat('Elena Rodriguez', 'VC Investor')">💬 Message</button>
+                </div>
+                <div class="mentor-profile">
+                    <img src="https://randomuser.me/api/portraits/women/90.jpg" class="mentor-lg">
+                    <h3>Priya Patel</h3>
+                    <p>Founder, TechGlobal</p>
+                    <button class="chat-btn" onclick="openChat('Priya Patel', 'Scaling Expert')">💬 Message</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeInfoModal()">✕</span>
+            <h2 id="modal-title" style="color: white; margin-top: 0;">Title</h2>
+            <p style="color: var(--accent); font-weight: bold; margin-bottom: 20px;" id="modal-subtitle">Subtitle</p>
+            <h3 style="color: white; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;" id="modal-list-title">Details</h3>
+            <ul class="module-list" id="modal-list"></ul>
+            <button class="cta-btn" id="modal-action-btn" style="width: 100%; margin-top: 30px;">Action</button>
+        </div>
+    </div>
+
+    <div class="modal" id="chatModal">
+        <div class="modal-content" style="width: 500px;">
+            <span class="close-btn" onclick="closeChat()">✕</span>
+            <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+                <div style="width:50px; height:50px; background:#ddd; border-radius:50%;"></div>
+                <div>
+                    <h2 id="chat-mentor-name" style="color: white; margin: 0; font-size:1.5rem;">Mentor Name</h2>
+                    <span id="chat-mentor-role" style="color: var(--accent); font-size:0.8rem;">Expert</span>
+                </div>
+            </div>
+            
+            <div class="chat-container" id="chat-box">
+                <div class="message msg-mentor">Hello! I'm here to help you scale. What's on your mind?</div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" class="chat-input" placeholder="Type your question..." onkeypress="handleEnter(event)">
+                <button class="send-chat-btn" onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="certModal">
+        <div class="modal-content" style="background: white; width: 800px; padding: 0; border: none;">
+            <span class="close-btn" onclick="closeCert()" style="color: #333; position: absolute; right: 20px; top: 10px;">✕</span>
+            <div class="certificate-paper">
+                <div class="cert-title">Certificate of Completion</div>
+                <div class="cert-subtitle">This verifies that</div>
+                <div class="cert-name" id="cert-user-name">Jane Doe</div>
+                <div class="cert-body">
+                    Has successfully completed the course <br>
+                    <strong id="cert-course-name" style="font-size: 1.5rem;">Course Name</strong><br>
+                    Demonstrating excellence and dedication to business growth.
+                </div>
+                <div class="cert-footer">
+                    <div>
+                        <div class="sign-line" id="cert-instructor">Instructor</div>
+                        <span>Instructor</span>
+                    </div>
+                    <div class="seal">GrantHer<br>Verified</div>
+                    <div>
+                        <div class="sign-line">GrantHer Academy</div>
+                        <span>Platform Director</span>
+                    </div>
+                </div>
+            </div>
+            <button class="cta-btn" onclick="window.print()" style="margin: 20px; width: calc(100% - 40px);">🖨️ Print Certificate</button>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="footer-links">
+            <a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a>
+        </div>
+        <p class="footer-copy">© 2025 GrantHer Academy. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // --- 1. GENERAL MODAL LOGIC (Courses/Books) ---
+        const infoModal = document.getElementById('infoModal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalSubtitle = document.getElementById('modal-subtitle');
+        const modalList = document.getElementById('modal-list');
+        const modalListTitle = document.getElementById('modal-list-title');
+        const modalActionBtn = document.getElementById('modal-action-btn');
+
+        function openCourseModal(title, duration, modules) {
+            modalTitle.textContent = title;
+            modalSubtitle.textContent = 'Duration: ' + duration;
+            modalListTitle.textContent = 'Course Modules';
+            modalActionBtn.textContent = 'Enroll Now';
+            modalList.innerHTML = '';
+            modules.forEach(item => { const li = document.createElement('li'); li.textContent = item; modalList.appendChild(li); });
+            infoModal.style.display = 'flex';
+        }
+        function openBookModal(title, takeaways) {
+            modalTitle.textContent = title;
+            modalSubtitle.textContent = 'Key Takeaways';
+            modalListTitle.textContent = 'Top Lessons';
+            modalActionBtn.textContent = 'Buy on Amazon';
+            modalList.innerHTML = '';
+            takeaways.forEach(item => { const li = document.createElement('li'); li.innerHTML = `<strong>💡 Insight:</strong> ${item}`; modalList.appendChild(li); });
+            infoModal.style.display = 'flex';
+        }
+        function closeInfoModal() { infoModal.style.display = 'none'; }
+        window.onclick = function(event) { if (event.target == infoModal) closeInfoModal(); if(event.target == chatModal) closeChat(); if(event.target == certModal) closeCert(); }
+
+        // --- 2. CHAT LOGIC ---
+        const chatModal = document.getElementById('chatModal');
+        const chatBox = document.getElementById('chat-box');
+        const chatInput = document.getElementById('chat-input');
+        const mentorNameTitle = document.getElementById('chat-mentor-name');
+        const mentorRoleTitle = document.getElementById('chat-mentor-role');
+
+        function openChat(name, role) {
+            chatModal.style.display = 'flex';
+            mentorNameTitle.textContent = name;
+            mentorRoleTitle.textContent = role;
+            chatBox.innerHTML = '<div class="message msg-mentor">Hello! I\'m here to help you scale. What\'s on your mind?</div>';
+        }
+        function closeChat() { chatModal.style.display = 'none'; }
+        
+        function sendMessage() {
+            const text = chatInput.value;
+            if(!text) return;
+            // User Msg
+            chatBox.innerHTML += `<div class="message msg-user">${text}</div>`;
+            chatInput.value = '';
+            chatBox.scrollTop = chatBox.scrollHeight;
+            
+            // Fake AI Reply
+            setTimeout(() => {
+                const replies = [
+                    "That's a great question. In my experience, focusing on unit economics first is key.",
+                    "Have you considered how this impacts your 5-year projection?",
+                    "I'd recommend reading 'Zero to One' for more on that specific topic.",
+                    "Absolutely. Investors love to see traction before scalability."
+                ];
+                const randomReply = replies[Math.floor(Math.random() * replies.length)];
+                chatBox.innerHTML += `<div class="message msg-mentor">${randomReply}</div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1500);
+        }
+        function handleEnter(e) { if(e.key === 'Enter') sendMessage(); }
+
+        // --- 3. CERTIFICATE LOGIC ---
+        const certModal = document.getElementById('certModal');
+        function openCertificate(course, instructor) {
+            document.getElementById('cert-course-name').textContent = course;
+            document.getElementById('cert-instructor').textContent = instructor;
+            certModal.style.display = 'flex';
+        }
+        function closeCert() { certModal.style.display = 'none'; }
+
+        // Progress Bar Color
+        document.querySelectorAll('.progress-bar').forEach(bar => {
+            if (bar.getAttribute('data-progress') === '100') bar.parentElement.nextElementSibling.style.color = 'var(--primary)';
+        });
+    </script>
+</body>
+</html>
